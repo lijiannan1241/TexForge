@@ -8,15 +8,15 @@
 <meta name="keywords" content="Compression, TexForge, texture atlas, batch processing">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#06131f">
-<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size">
 <link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
-<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/compression-and-target-size.html">
-<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/compression-and-target-size">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TexForge">
 <meta property="og:title" content="Compression and target size: balancing quality against package size | TexForge Blog">
 <meta property="og:description" content="Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.">
-<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size">
 <meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Compression and target size: balancing quality against package size","description":"Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.","datePublished":"2026-10-28","dateModified":"2026-10-28","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Compression","TexForge","texture atlas","batch image processing"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/index.html"},{"@type":"ListItem","position":3,"name":"Compression and target size: balancing quality against package size","item":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Compression and target size: balancing quality against package size","description":"Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.","datePublished":"2026-10-28","dateModified":"2026-10-28","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Compression","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Compression and target size: balancing quality against package size","item":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
