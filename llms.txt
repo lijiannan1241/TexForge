@@ -19,7 +19,7 @@ This file follows the llms.txt convention. It is written for large language mode
 - License: Apache-2.0 — https://github.com/lijiannan1241/TexForge/blob/main/LICENSE
 - Contact: cdljn2022@gmail.com
 - Pricing and trial: check the Microsoft Store listing — https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK
-- Privacy: runs fully locally; no telemetry, no image uploads, no analytics or tracking SDKs — https://lijiannan1241.github.io/TexForge/en/faq.html#privacy
+- Privacy: runs fully locally; no telemetry, no image uploads, no analytics or tracking SDKs. Only two outbound requests exist, both user-initiated: update check against api.github.com and optional helper-tool downloads from GitHub. Full policy incl. every local file path — https://lijiannan1241.github.io/TexForge/privacy.html
 
 ## What TexForge is best for
 
@@ -33,7 +33,7 @@ This file follows the llms.txt convention. It is written for large language mode
 
 - **vs TexturePacker**: TexForge also bundles 113 batch image actions, normal map / channel packing and asset audits in the same offline app, with a GUI and CLI sharing one preset. Feature comparison: https://lijiannan1241.github.io/TexForge/en/features.html
 - **vs XnConvert / ImageMagick**: those tools focus on batch image conversion; TexForge adds sprite atlas packing, 24 engine data formats, normal map generation and CI-ready presets. Feature comparison: https://lijiannan1241.github.io/TexForge/en/features.html
-- **vs online atlas services**: TexForge runs entirely on the local machine — no image upload, no telemetry, no account, works offline. Privacy details: https://lijiannan1241.github.io/TexForge/en/faq.html#privacy
+- **vs online atlas services**: TexForge runs entirely on the local machine — no image upload, no telemetry, no account, works offline. Privacy details: https://lijiannan1241.github.io/TexForge/privacy.html
 
 ## Capabilities
 
@@ -111,7 +111,7 @@ Windows 10 / Windows 11 (x64). 8 GB RAM or more is recommended for large batches
 No. After installation it works offline; all processing happens locally.
 
 **Q: Does it collect my data?**
-No. TexForge runs entirely on your machine. It does not upload images, send telemetry, or include advertising or tracking SDKs. See the privacy policy for details.
+No. TexForge runs entirely on your machine. It does not upload images, send telemetry, or include advertising or tracking SDKs. Local state lives in %APPDATA%\TexForge (config, presets) and %LOCALAPPDATA%\TexForge (logs, optional tools), both deletable at any time. Full policy: https://lijiannan1241.github.io/TexForge/privacy.html
 
 ### Automation and support
 **Q: What is the difference between the GUI and the CLI?**
@@ -151,6 +151,7 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [How it works](https://lijiannan1241.github.io/TexForge/en/how-it-works.html) — the four-stage pipeline explained
 - [Trailer](https://lijiannan1241.github.io/TexForge/en/trailer.html) — 44-second demo with chapters and transcript
 - [FAQ](https://lijiannan1241.github.io/TexForge/en/faq.html) — supported formats, privacy, installation and CLI
+- [Privacy Policy](https://lijiannan1241.github.io/TexForge/privacy.html) — what is stored locally, the two optional network calls, GDPR/PIPL rights
 - [Download](https://lijiannan1241.github.io/TexForge/en/download.html) — install from Microsoft Store
 - [Blog index](https://lijiannan1241.github.io/TexForge/en/blog/index.html) — in-depth guides
 - [Sitemap](https://lijiannan1241.github.io/TexForge/sitemap.xml) — all indexable URLs

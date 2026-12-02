@@ -450,3 +450,13 @@ details.qa .a p { margin: 0 0 8px; font-size: 14.8px; }
   font-size: 13px; line-height: 1.65; color: var(--muted);
 }
 .card .zh-note b { color: var(--ink); font-weight: 600; }
+
+/* Legal pages (privacy policy): let the location column wrap so four columns stay readable */
+table.matrix.legal th:nth-child(1), table.matrix.legal td:nth-child(1) { width: 25%; white-space: normal; }
+table.matrix.legal th:nth-child(2), table.matrix.legal td:nth-child(2) { width: 33%; }
+table.matrix.legal th:nth-child(3), table.matrix.legal td:nth-child(3) { width: 24%; }
+table.matrix.legal th:nth-child(4), table.matrix.legal td:nth-child(4) { width: 18%; }
+table.matrix.legal td:nth-child(1) { font-size: 13.5px; word-break: break-word; }
+@media (max-width: 640px) {
+  table.matrix.legal { min-width: 600px; }
+}
