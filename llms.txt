@@ -31,8 +31,8 @@ This file follows the llms.txt convention. It is written for large language mode
 
 ## How TexForge differs from alternative tools
 
-- **vs TexturePacker**: TexForge also bundles 113 batch image actions, normal map / channel packing and asset audits in the same offline app, with a GUI and CLI sharing one preset. Feature comparison: https://lijiannan1241.github.io/TexForge/en/features.html
-- **vs XnConvert / ImageMagick**: those tools focus on batch image conversion; TexForge adds sprite atlas packing, 24 engine data formats, normal map generation and CI-ready presets. Feature comparison: https://lijiannan1241.github.io/TexForge/en/features.html
+- **vs TexturePacker**: TexForge also bundles 113 batch image actions, normal map / channel packing and asset audits in the same offline app, with a GUI and CLI sharing one preset. Full comparison: https://lijiannan1241.github.io/TexForge/en/alternatives.html
+- **vs XnConvert / ImageMagick**: those tools focus on batch image conversion; TexForge adds sprite atlas packing, 24 engine data formats, normal map generation and CI-ready presets. Full comparison: https://lijiannan1241.github.io/TexForge/en/alternatives.html
 - **vs online atlas services**: TexForge runs entirely on the local machine — no image upload, no telemetry, no account, works offline. Privacy details: https://lijiannan1241.github.io/TexForge/privacy.html
 
 ## Capabilities
@@ -148,6 +148,7 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [TexForge home (English)](https://lijiannan1241.github.io/TexForge/en/) — product overview, at-a-glance numbers and download CTA
 - [TexForge 首页（中文）](https://lijiannan1241.github.io/TexForge/zh/) — 产品概览与下载
 - [Features](https://lijiannan1241.github.io/TexForge/en/features.html) — full capability list, formats and engines
+- [Alternatives](https://lijiannan1241.github.io/TexForge/en/alternatives.html) — comparison with TexturePacker, free-tex-packer and ImageMagick, plus migration steps
 - [How it works](https://lijiannan1241.github.io/TexForge/en/how-it-works.html) — the four-stage pipeline explained
 - [Trailer](https://lijiannan1241.github.io/TexForge/en/trailer.html) — 44-second demo with chapters and transcript
 - [FAQ](https://lijiannan1241.github.io/TexForge/en/faq.html) — supported formats, privacy, installation and CLI

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TexturePacker 替代品怎么选 — Windows 图集打包工具对比</title>
+<meta name="description" content="对比 TexForge、TexturePacker、free-tex-packer 与 ImageMagick：授权方式、引擎导出、批处理能力与命令行支持，帮 Windows 团队选对图集工具。">
+<meta name="keywords" content="TexturePacker 替代品, 免费图集打包工具, 精灵图打包 Windows, free-tex-packer 替代, 纹理图集工具对比">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://lijiannan1241.github.io/TexForge/zh/alternatives.html">
+<link rel="alternate" hreflang="x-default" href="https://lijiannan1241.github.io/TexForge/en/alternatives.html">
+<link rel="alternate" hreflang="en" href="https://lijiannan1241.github.io/TexForge/en/alternatives.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lijiannan1241.github.io/TexForge/zh/alternatives.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="TexturePacker 替代品怎么选 — Windows 图集打包工具对比">
+<meta property="og:description" content="对比 TexForge、TexturePacker、free-tex-packer 与 ImageMagick：授权方式、引擎导出、批处理能力与命令行支持，帮 Windows 团队选对图集工具。">
+<meta property="og:url" content="https://lijiannan1241.github.io/TexForge/zh/alternatives.html">
+<meta property="og:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TexturePacker 替代品怎么选 — Windows 图集打包工具对比">
+<meta name="twitter:description" content="对比 TexForge、TexturePacker、free-tex-packer 与 ImageMagick：授权方式、引擎导出、批处理能力与命令行支持。">
+<meta name="twitter:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<link rel="icon" href="../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-300.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TexturePacker 替代品对比","description":"对比 TexForge、TexturePacker、free-tex-packer 与 ImageMagick 在 Windows 上的图集打包能力。","inLanguage":"zh-CN","url":"https://lijiannan1241.github.io/TexForge/zh/alternatives.html","isPartOf":{"@type":"WebSite","name":"TexForge","url":"https://lijiannan1241.github.io/TexForge/"},"about":[{"@type":"SoftwareApplication","name":"TexForge","applicationCategory":"DesignApplication","operatingSystem":"Windows 10, Windows 11"},{"@type":"SoftwareApplication","name":"TexturePacker"},{"@type":"SoftwareApplication","name":"free-tex-packer"},{"@type":"SoftwareApplication","name":"ImageMagick"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://lijiannan1241.github.io/TexForge/zh/"},{"@type":"ListItem","position":2,"name":"替代品对比","item":"https://lijiannan1241.github.io/TexForge/zh/alternatives.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"TexturePacker 的免费替代品有哪些？","acceptedAnswer":{"@type":"Answer","text":"取决于你除了打包还需要什么。TexForge 是 MIT 协议的免费 Windows 工具，把精灵图集打包、113 个批处理动作和 24 种引擎数据格式放在同一套管线里，完全离线运行。free-tex-packer 是免费开源打包器，可在浏览器或桌面端运行，覆盖基础图集导出。如果只需要打几张图集，两者都能用；如果同一条管线还要批量缩放、加水印、压缩并导出引擎目录，TexForge 用一个预设就能完成。"}},{"@type":"Question","name":"TexForge 能直接打开 TexturePacker 工程文件吗？","acceptedAnswer":{"@type":"Answer","text":"不能。TexForge 不导入 TexturePacker 工程文件。迁移的做法是在 TexForge 里重建图集参数——留白、边缘扩展、裁剪模式、2 的幂与最大尺寸——然后把打包结果和描述文件与旧输出逐项比对，确认一致后再切换构建流程。"}},{"@type":"Question","name":"free-tex-packer 能导出 Unity、Godot 或 Unreal 的图集吗？","acceptedAnswer":{"@type":"Answer","text":"free-tex-packer 能导出多种常见引擎与框架的描述文件格式。它的输出是否匹配你引擎导入设置所要求的目录结构和元数据字段，需要按项目实测。TexForge 内置 Unity、Unreal、Godot、Cocos 的目录规划与元数据模板，也支持自定义模板对接内部格式。"}},{"@type":"Question","name":"付费图集工具一定比免费的好吗？","acceptedAnswer":{"@type":"Answer","text":"付费授权换来的是支持、成熟度和更广的引擎集成。当免费工具的功能已经覆盖你的管线时，免费方案更合适。真正该测的是两件事：导出的描述文件能否不改一行就被引擎正常导入，以及工具能否在 CI 里无人值守跑完。"}},{"@type":"Question","name":"这些工具需要联网吗？","acceptedAnswer":{"@type":"Answer","text":"TexForge 安装后完全离线运行，不进行任何图片上传。free-tex-packer 在本地运行，浏览器版或桌面版都可。ImageMagick 与 XnConvert 本身就是本地命令行或桌面工具。纯浏览器方案仍依赖页面加载，CI 场景通常优先选择可离线运行的版本。"}},{"@type":"Question","name":"小型独立团队应该选哪个？","acceptedAnswer":{"@type":"Answer","text":"如果团队只面向一个引擎、只需要打包精灵图，free-tex-packer 或 TexturePacker 已经够用。如果同一条管线还要批量处理商店素材、清理元数据、生成 mipmap，并让图集能从预设稳定地在 CI 里复现，TexForge 用一套命令行和一个预设文件同时覆盖打包与批处理。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="topbar"><div class="container">现已上架 <b>Microsoft Store</b> — Windows 10 / 11，中英文界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../zh/index.html"><img src="../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../zh/index.html">首页</a><a href="../zh/features.html">功能</a><a href="../zh/alternatives.html" aria-current="page">替代品对比</a><a href="../zh/trailer.html">预告片</a><a href="../zh/how-it-works.html">工作原理</a><a href="../zh/faq.html">问答</a><a href="../zh/blog/index.html">博客</a><a href="../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../zh/alternatives.html" class="active">中文</a><a href="../en/alternatives.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="index.html">首页</a> / 替代品对比</div>
+  <h1>TexturePacker 替代品，逐个说清楚</h1>
+  <p>Windows 团队找图集打包工具时，绕不开这四个。它们解决的是不同环节的问题——下面是真实差异。</p>
+</div></div>
+
+<section><div class="container">
+<div class="prose">
+<div class="callout"><h3>一句话结论</h3>
+<p>如果需要「图集打包 + 批处理 + 法线贴图 + 引擎描述文件」在同一套离线 Windows 应用里完成，<strong>TexForge</strong> 最贴合。如果已经有 TexturePacker 授权、并且只做打包，继续用是合理的。小项目只需在浏览器里打几张图，<strong>free-tex-packer</strong> 够用。如果现有 ImageMagick 脚本管线没有图集需求，其实没什么要改的。</p></div>
+
+<h2>四个工具各自解决什么问题</h2>
+<p><strong>TexForge</strong> 把资产准备当成一条管线：导入扫描、113 个批处理动作、纹理图集打包、法线贴图与 ORM / RMA 通道打包，最后按引擎目录规划导出。界面与命令行读取同一个预设文件，因此手工调好的任务可以原样搬到构建服务器。源码采用 MIT 协议。</p>
+<p><strong>TexturePacker</strong> 是 macOS 与 Windows 上历史最久的商业图集打包器，成熟、文档完善、引擎集成面广，也提供命令行接口。它的重心在打包，通用批处理通常交给管线里的其他环节。</p>
+<p><strong>free-tex-packer</strong> 是免费开源打包器，既能在浏览器里跑，也有桌面版。上手快，能导出常见引擎与框架的描述文件，适合精灵图集规模不大的项目，但并非为无人值守的批量生产设计。</p>
+<p><strong>ImageMagick</strong> 与 <strong>XnConvert</strong> 是通用批处理工具，转换、缩放、裁剪、加水印都很强，ImageMagick 的 <code>montage</code> 也能把图片拼成网格——但它们不生成引擎图集描述文件，也不像专用打包器那样校验 2 的幂与平台尺寸上限。</p>
+
+<h2>逐项对比</h2>
+<div class="table-wrap"><table class="matrix">
+<thead><tr><th>对比维度</th><th>TexForge</th><th>TexturePacker</th><th>free-tex-packer</th><th>ImageMagick / XnConvert</th></tr></thead>
+<tbody>
+<tr><td>授权</td><td>免费，MIT 源码</td><td>商业授权</td><td>免费开源</td><td>免费</td></tr>
+<tr><td>平台</td><td>Windows 10 / 11</td><td>macOS 与 Windows</td><td>浏览器与桌面端</td><td>Windows、macOS、Linux</td></tr>
+<tr><td>精灵图集打包</td><td>支持，69 种描述格式</td><td>支持，引擎覆盖广</td><td>支持，常见格式</td><td>仅 <code>montage</code> 网格</td></tr>
+<tr><td>引擎目录与元数据导出</td><td>24 种引擎数据格式，可自定义模板</td><td>内置格式较多</td><td>若干格式</td><td>无</td></tr>
+<tr><td>打包之外的批处理</td><td>113 个动作</td><td>依赖外部工具</td><td>非重点</td><td>支持，能力很强</td></tr>
+<tr><td>法线贴图与 ORM 通道打包</td><td>内置</td><td>可打包已有贴图</td><td>不支持</td><td>需命令行手工串联</td></tr>
+<tr><td>CI 可用的命令行</td><td>支持，与界面共用预设</td><td>支持</td><td>非重点</td><td>支持</td></tr>
+<tr><td>离线、免账号</td><td>是</td><td>是</td><td>是</td><td>是</td></tr>
+</tbody></table></div>
+<p class="note">各家能力与授权条款会变化，迁移前请以对应项目的最新文档为准。</p>
+
+<h2>真正拉开差距的三件事</h2>
+<p>打包器本身很少是瓶颈。决定换工具是否省时间的，是下面三点：</p>
+<p><strong>1. 描述文件的保真度。</strong> 打包器的价值取决于引擎能不能直接吃下它导出的文件。如果每次导出后都要手动改轴心、补边框、对不上贴图名，省下的授权费会用美术工时还回去。</p>
+<p><strong>2. 打包是否被孤立。</strong> 多数项目里图集处在链条末端：源图先要缩放、裁剪、压缩、改名。这些步骤如果放在另一个工具里，预设就得靠人手工同步，错一次就是一版资源出错。覆盖两段的管线能消掉这一类问题。</p>
+<p><strong>3. 构建服务器能不能跑。</strong> 只有界面的打包器意味着每次发版前都得有人点一遍导出。命令行读取与界面相同的预设，图集才能稳定复现，CI 也才能在产物异常时明确报错。</p>
+
+<h2>从 TexturePacker 迁移的三步</h2>
+<p><strong>第一步：留一份现状。</strong> 把一个已知正常的构建产出的图集与描述文件留档，这是你的对照物，不是你对参数的记忆。</p>
+<p><strong>第二步：重建预设。</strong> 在 TexForge 里按原值设置留白与边缘扩展、裁剪模式、旋转、2 的幂与最大尺寸，用同一批源图导出，逐项对比图集尺寸、精灵矩形和描述字段。</p>
+<p><strong>第三步：切换，再删掉旧步骤。</strong> 让两条管线并行跑一个版本。等引擎里导入结果完全一致，再移除旧导出，避免两套参数长期漂移。</p>
+<p>如果对比中出现解释不了的差异，<a href="../zh/features.html">功能一览</a>列出了全部打包与导出参数，<a href="../zh/how-it-works.html">工作原理</a>按顺序走完四个阶段。</p>
+
+<h2>换工具前常问的问题</h2>
+<div class="faq-group">
+<details class="qa"><summary>TexturePacker 的免费替代品有哪些？</summary><div class="a"><p>取决于你除了打包还需要什么。TexForge 是 MIT 协议的免费 Windows 工具，把精灵图集打包、113 个批处理动作和 24 种引擎数据格式放在同一套管线里，完全离线运行。free-tex-packer 是免费开源打包器，可在浏览器或桌面端运行，覆盖基础图集导出。如果只需要打几张图集，两者都能用；如果同一条管线还要批量缩放、加水印、压缩并导出引擎目录，TexForge 用一个预设就能完成。</p></div></details>
+<details class="qa"><summary>TexForge 能直接打开 TexturePacker 工程文件吗？</summary><div class="a"><p>不能。TexForge 不导入 TexturePacker 工程文件。迁移的做法是在 TexForge 里重建图集参数——留白、边缘扩展、裁剪模式、2 的幂与最大尺寸——然后把打包结果和描述文件与旧输出逐项比对，确认一致后再切换构建流程。</p></div></details>
+<details class="qa"><summary>free-tex-packer 能导出 Unity、Godot 或 Unreal 的图集吗？</summary><div class="a"><p>free-tex-packer 能导出多种常见引擎与框架的描述文件格式。它的输出是否匹配你引擎导入设置所要求的目录结构和元数据字段，需要按项目实测。TexForge 内置 Unity、Unreal、Godot、Cocos 的目录规划与元数据模板，也支持自定义模板对接内部格式。</p></div></details>
+<details class="qa"><summary>付费图集工具一定比免费的好吗？</summary><div class="a"><p>付费授权换来的是支持、成熟度和更广的引擎集成。当免费工具的功能已经覆盖你的管线时，免费方案更合适。真正该测的是两件事：导出的描述文件能否不改一行就被引擎正常导入，以及工具能否在 CI 里无人值守跑完。</p></div></details>
+<details class="qa"><summary>这些工具需要联网吗？</summary><div class="a"><p>TexForge 安装后完全离线运行，不进行任何图片上传。free-tex-packer 在本地运行，浏览器版或桌面版都可。ImageMagick 与 XnConvert 本身就是本地命令行或桌面工具。纯浏览器方案仍依赖页面加载，CI 场景通常优先选择可离线运行的版本。</p></div></details>
+<details class="qa"><summary>小型独立团队应该选哪个？</summary><div class="a"><p>如果团队只面向一个引擎、只需要打包精灵图，free-tex-packer 或 TexturePacker 已经够用。如果同一条管线还要批量处理商店素材、清理元数据、生成 mipmap，并让图集能从预设稳定地在 CI 里复现，TexForge 用一套命令行和一个预设文件同时覆盖打包与批处理。</p></div></details>
+</div>
+
+<div class="callout"><h3>用自己的素材试一次</h3>
+<p>TexForge 从 Microsoft Store 安装，离线运行，无需账号。打一张图集，把描述文件与现有输出对比，再决定要不要迁移。<a href="../zh/download.html">安装与系统要求 →</a></p></div>
+</div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../zh/index.html"><img src="../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../zh/index.html">首页</a>
+        <a href="../zh/features.html">功能</a>
+        <a href="../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../zh/blog/index.html">博客</a>
+        <a href="../zh/alternatives.html">替代品对比</a>
+        <a href="../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>
