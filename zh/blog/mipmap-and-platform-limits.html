@@ -8,16 +8,16 @@
 <meta name="keywords" content="Mipmap, TexForge, 纹理图集, 批量处理">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#06131f">
-<link rel="canonical" href="https://lijiannan1241.github.io/TexForge/zh/blog/mipmap-and-platform-limits.html">
-<link rel="alternate" hreflang="x-default" href="https://lijiannan1241.github.io/TexForge/">
-<link rel="alternate" hreflang="zh-CN" href="https://lijiannan1241.github.io/TexForge/zh/blog/mipmap-and-platform-limits.html">
-<link rel="alternate" hreflang="en" href="https://lijiannan1241.github.io/TexForge/en/blog/mipmap-and-platform-limits.html">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/mipmap-and-platform-limits.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TexForge">
 <meta property="og:title" content="Mipmap 与平台尺寸限制：移动端纹理不再踩坑 | TexForge 博客">
 <meta property="og:description" content="Mipmap 链如何影响显存与观感、POT 与 NPOT 的取舍、各平台尺寸上限，以及如何在导出前自动校验。">
-<meta property="og:url" content="https://lijiannan1241.github.io/TexForge/zh/blog/mipmap-and-platform-limits.html">
-<meta property="og:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta property="og:locale" content="zh_CN">
@@ -27,22 +27,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mipmap 与平台尺寸限制：移动端纹理不再踩坑 | TexForge 博客">
 <meta name="twitter:description" content="Mipmap 链如何影响显存与观感、POT 与 NPOT 的取舍、各平台尺寸上限，以及如何在导出前自动校验。">
-<meta name="twitter:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
 <link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mipmap 与平台尺寸限制：移动端纹理不再踩坑","description":"Mipmap 链如何影响显存与观感、POT 与 NPOT 的取舍、各平台尺寸上限，以及如何在导出前自动校验。","datePublished":"2026-09-30","dateModified":"2026-09-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://lijiannan1241.github.io/TexForge/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://lijiannan1241.github.io/TexForge/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://lijiannan1241.github.io/TexForge/zh/blog/mipmap-and-platform-limits.html"},"image":"https://lijiannan1241.github.io/TexForge/assets/img/hero.png","keywords":["Mipmap","TexForge","texture atlas","batch image processing"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lijiannan1241.github.io/TexForge/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lijiannan1241.github.io/TexForge/zh/blog/index.html"},{"@type":"ListItem","position":3,"name":"Mipmap 与平台尺寸限制：移动端纹理不再踩坑","item":"https://lijiannan1241.github.io/TexForge/zh/blog/mipmap-and-platform-limits.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mipmap 与平台尺寸限制：移动端纹理不再踩坑","description":"Mipmap 链如何影响显存与观感、POT 与 NPOT 的取舍、各平台尺寸上限，以及如何在导出前自动校验。","datePublished":"2026-09-30","dateModified":"2026-09-30","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Mipmap","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/index.html"},{"@type":"ListItem","position":3,"name":"Mipmap 与平台尺寸限制：移动端纹理不再踩坑","item":"https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — 支持 Windows 10 / 11，中英双语界面。
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
 <a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
-    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/download.html">下载</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
     <div class="header-actions">
       <div class="lang-switch"><a href="../../zh/blog/mipmap-and-platform-limits.html" class="active">中文</a><a href="../../en/blog/mipmap-and-platform-limits.html">EN</a></div>
       <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
@@ -93,7 +93,7 @@
         <h4>产品</h4>
         <a href="../../zh/index.html">首页</a>
         <a href="../../zh/features.html">功能</a>
-        <a href="../../zh/download.html">下载</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
       </div>
       <div>
         <h4>资源</h4>

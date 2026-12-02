@@ -8,16 +8,16 @@
 <meta name="keywords" content="Compression, TexForge, texture atlas, batch processing">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#06131f">
-<link rel="canonical" href="https://lijiannan1241.github.io/TexForge/en/blog/compression-and-target-size.html">
-<link rel="alternate" hreflang="x-default" href="https://lijiannan1241.github.io/TexForge/">
-<link rel="alternate" hreflang="zh-CN" href="https://lijiannan1241.github.io/TexForge/zh/blog/compression-and-target-size.html">
-<link rel="alternate" hreflang="en" href="https://lijiannan1241.github.io/TexForge/en/blog/compression-and-target-size.html">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/compression-and-target-size.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TexForge">
 <meta property="og:title" content="Compression and target size: balancing quality against package size | TexForge Blog">
 <meta property="og:description" content="Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.">
-<meta property="og:url" content="https://lijiannan1241.github.io/TexForge/en/blog/compression-and-target-size.html">
-<meta property="og:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta property="og:locale" content="en_US">
@@ -27,22 +27,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compression and target size: balancing quality against package size | TexForge Blog">
 <meta name="twitter:description" content="Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.">
-<meta name="twitter:image" content="https://lijiannan1241.github.io/TexForge/assets/img/hero.png">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
 <link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Compression and target size: balancing quality against package size","description":"Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.","datePublished":"2026-10-28","dateModified":"2026-10-28","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://lijiannan1241.github.io/TexForge/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://lijiannan1241.github.io/TexForge/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://lijiannan1241.github.io/TexForge/en/blog/compression-and-target-size.html"},"image":"https://lijiannan1241.github.io/TexForge/assets/img/hero.png","keywords":["Compression","TexForge","texture atlas","batch image processing"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lijiannan1241.github.io/TexForge/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lijiannan1241.github.io/TexForge/en/blog/index.html"},{"@type":"ListItem","position":3,"name":"Compression and target size: balancing quality against package size","item":"https://lijiannan1241.github.io/TexForge/en/blog/compression-and-target-size.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Compression and target size: balancing quality against package size","description":"Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.","datePublished":"2026-10-28","dateModified":"2026-10-28","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Compression","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/index.html"},{"@type":"ListItem","position":3,"name":"Compression and target size: balancing quality against package size","item":"https://texforge-4tg.pages.dev/en/blog/compression-and-target-size.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="container">Now available on <b>Microsoft Store</b> — Windows 10 / 11, Chinese and English UI.
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
 <a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
-    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/download.html">Download</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
     <div class="header-actions">
       <div class="lang-switch"><a href="../../zh/blog/compression-and-target-size.html">中文</a><a href="../../en/blog/compression-and-target-size.html" class="active">EN</a></div>
       <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
@@ -93,7 +93,7 @@
         <h4>Product</h4>
         <a href="../../en/index.html">Home</a>
         <a href="../../en/features.html">Features</a>
-        <a href="../../en/download.html">Download</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
       </div>
       <div>
         <h4>Resources</h4>

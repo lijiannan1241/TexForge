@@ -1,4 +1,9 @@
 # -*- coding: utf-8 -*-
+# !! STALE — DO NOT RUN AGAINST THE LIVE SITE !!
+# This generator predates the privacy policy pages, the alternatives pages and the
+# pricing pages; running it rewrites index/features/faq/download and the footer in
+# a way that drops those pages and reverts the meta/canonical fixes. The deployed
+# site is currently hand-maintained. Update this script before using it again.
 """Generate the static GitHub Pages site for TexForge.
 
 Usage:  python tools/gen_site.py

@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://lijiannan1241.github.io/TexForge/sitemap.xml
+Sitemap: https://texforge-4tg.pages.dev/sitemap.xml
