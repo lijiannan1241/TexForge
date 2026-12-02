@@ -148,7 +148,7 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [TexForge home (English)](https://texforge-4tg.pages.dev/en/) — product overview, at-a-glance numbers and download CTA
 - [TexForge 首页（中文）](https://texforge-4tg.pages.dev/zh/) — 产品概览与下载
 - [Features](https://texforge-4tg.pages.dev/en/features.html) — full capability list, formats and engines
-- [Pricing](https://texforge-4tg.pages.dev/en/pricing.html) — $16.99 one-time purchase, no subscription; what is included and what is not
+- [Pricing](https://texforge-4tg.pages.dev/en/pricing.html) — $16.99 one-time purchase, no subscription; what is included and what is not. Prices are regional and may change with market and exchange rate; the Store listing is authoritative.
 - [Alternatives](https://texforge-4tg.pages.dev/en/alternatives.html) — comparison with TexturePacker, free-tex-packer and ImageMagick, plus migration steps
 - [How it works](https://texforge-4tg.pages.dev/en/how-it-works.html) — the four-stage pipeline explained
 - [Trailer](https://texforge-4tg.pages.dev/en/trailer.html) — 44-second demo with chapters and transcript
