@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity sprite atlas workflow: padding, max size and compression that do not backfire | TexForge Blog</title>
+<meta name="description" content="How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.">
+<meta name="keywords" content="Unity, TexForge, texture atlas, batch image processing">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/unity-sprite-atlas-workflow.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Unity sprite atlas workflow: padding, max size and compression that do not backfire | TexForge Blog">
+<meta property="og:description" content="How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unity sprite atlas workflow: padding, max size and compression that do not backfire | TexForge Blog">
+<meta name="twitter:description" content="How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Unity sprite atlas workflow: padding, max size and compression that do not backfire","description":"How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Unity","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/index.html"},{"@type":"ListItem","position":3,"name":"Unity sprite atlas workflow: padding, max size and compression that do not backfire","item":"https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/unity-sprite-atlas-workflow.html">中文</a><a href="../../en/blog/unity-sprite-atlas-workflow.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Unity</div>
+  <h1>Unity sprite atlas workflow: padding, max size and compression that do not backfire</h1>
+  <p>How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Unity</span><span>2026-12-02</span><span>·</span><span>7 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Padding fixes edge bleed; extrusion buys tolerance for filtering and rotation</li><li>Max size is a ceiling set by the weakest device you ship, not a target</li><li>Decide the compression format before packing, because it changes what the atlas can hold</li></ul></div>
+<p>Unity's built-in Sprite Atlas is convenient, and for a small 2D project it is enough. The problems start when an atlas is shared by UI, characters and effects: a sprite picks up a thin line from its neighbour, or the whole atlas quietly drops to half resolution on a mid-range phone. Both symptoms come from numbers that were typed before packing, and both are cheap to avoid.</p>
+<h2>Why pack outside Unity at all</h2>
+<p>Two reasons are practical rather than ideological. First, you often need the same source folder exported for several targets — Unity for the game, a raw PNG sheet for a marketing page, a different descriptor for a prototype in Godot. Second, packing 400 loose PNGs inside the editor means the editor owns the layout; a CLI step keeps the atlas reproducible in CI, where no editor is running.</p>
+<p>TexForge does the packing and writes the descriptor; Unity still imports the result as a normal texture with sprite metadata. Nothing about the runtime changes.</p>
+<h2>The two numbers that cause edge bleed</h2>
+<p>Bilinear filtering samples a little outside the sprite rectangle. With a padding of 0, that sample lands on the neighbouring sprite, and you see a one-pixel fringe that changes with the sprite's position on screen. The fix is a gutter, and the usual mistake is making it too small for the mip levels you ship.</p>
+<div class="table-wrap"><table class="matrix facts">
+<thead><tr><th>Setting</th><th>Starting value</th><th>What it actually controls</th></tr></thead>
+<tbody>
+<tr><td>Padding</td><td>2 px (UI), 4 px (scaled sprites)</td><td>Empty gutter between sprites; must survive the lowest mip you sample</td></tr>
+<tr><td>Extrusion</td><td>1 px</td><td>Repeats the edge pixel outward, so filtered samples stay inside the sprite</td></tr>
+<tr><td>Trim</td><td>On for characters, off for 9-slice</td><td>Removes transparent borders; changes pivot offsets, so verify in engine</td></tr>
+<tr><td>Rotation</td><td>Off until measured</td><td>Higher occupancy, but rotated sprites complicate debugging and some shaders</td></tr>
+</tbody></table></div>
+<p>A practical rule: if the atlas will be sampled at half or quarter resolution (mipmaps on, camera zoomed out), double the padding. A 2 px gutter that looks clean at 1:1 can still bleed at mip 2.</p>
+<h2>Max size is a device decision</h2>
+<p>Every texture has a hardware ceiling, and the ceiling that matters is the oldest phone you support, not your development machine. 2048×2048 is the safe default for mobile; 4096 is fine on desktop and modern consoles, but a 4096 atlas on a low-tier Android device either fails to load or is downscaled by the driver, which is worse because it happens silently.</p>
+<p>If a folder does not fit, do not raise the ceiling. Split by loading context: one atlas for the main menu, one for gameplay UI, one per character. That also reduces the memory spike when a single screen loads.</p>
+<h2>Compression: pick the format, not the slider</h2>
+<p>Unity exposes compression as a quality slider for Sprite Atlas, but the underlying format still depends on the platform override. For 2D art the common choices are:</p>
+<ul><li><strong>ASTC 6×6</strong> on mobile — around 3.56 bits per pixel, a reasonable quality/size balance for UI and characters.</li><li><strong>BC7</strong> on desktop — 8 bits per pixel with good alpha, the default choice for gradients and soft shadows.</li><li><strong>BC1 (DXT1)</strong> only for opaque art with no smooth alpha; banding on gradients is visible at 4 bits per pixel.</li><li><strong>Uncompressed</strong> for pixel art and anything with hard 1 px lines — block compression turns crisp edges into mush.</li></ul>
+<p>Block compression works on 4×4 blocks, so a sprite sheet full of 8 px icons loses more than a sheet of large illustrations. If the art is pixel-perfect, leave it uncompressed and reduce the count of atlases instead.</p>
+<h2>A repeatable sequence</h2>
+<ol><li>Scan the source folder and confirm the file list before touching settings — extension, size range and naming filters are cheaper than undoing a bad batch.</li><li>Set layout, padding and trim, then preview occupancy. A half-empty atlas is a sign the source should be split by scene, not packed harder.</li><li>Validate power-of-two and max size against the weakest target device.</li><li>Export the Unity descriptor together with the PNG, into the folder the engine project already watches.</li><li>Open the atlas in Unity once and check three things: pivot alignment after trimming, edge quality at 50% zoom, and the format the platform override actually produced.</li></ol>
+<h2>What this workflow does not do</h2>
+<p>It does not manage Sprite Atlas V2 variants, addressable groups or runtime atlas swapping — those belong to Unity's own asset pipeline. It also does not fix a source-art problem: if sprites are authored at inconsistent pixel densities, no packing setting will make them match. Use it to make the packing step deterministic and reviewable, and keep engine-side variant logic in the engine.</p>
+<h2>Checklist before you ship</h2>
+<ul><li>Padding at least 2 px, doubled when mipmaps are enabled.</li><li>No atlas above the smallest supported device's limit.</li><li>Compression chosen per art type, not one global setting.</li><li>Descriptor and image share a name and folder.</li><li>The packed result was opened in the engine at least once, at 50% and 100% zoom.</li></ul>
+<p>Related reading: <a href="texture-atlas-packing.html">the general guide to atlas packing</a>, <a href="mipmap-and-platform-limits.html">mipmaps and platform limits</a>, and <a href="sprite-sheet-and-nine-patch.html">sprite sheets and nine-patch</a>. The feature list lives on the <a href="../features.html">features page</a>; price and Store details are on <a href="../pricing.html">pricing</a>.</p>
+<div class="post-nav"><a class="prev" href="indie-game-asset-pipeline.html">← An indie game art pipeline: from source files to a shippable build</a><a class="next" href="dds-bc-texture-compression.html">DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>移动端纹理显存怎么算：从 2 GB 机型倒推图集预算 | TexForge Blog</title>
+<meta name="description" content="一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。">
+<meta name="keywords" content="性能, TexForge, texture atlas, batch image processing">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/mobile-texture-memory-budget.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="移动端纹理显存怎么算：从 2 GB 机型倒推图集预算 | TexForge Blog">
+<meta property="og:description" content="一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="移动端纹理显存怎么算：从 2 GB 机型倒推图集预算 | TexForge Blog">
+<meta name="twitter:description" content="一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"移动端纹理显存怎么算：从 2 GB 机型倒推图集预算","description":"一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"zh-Hans","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["性能","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://texforge-4tg.pages.dev/zh/blog/index.html"},{"@type":"ListItem","position":3,"name":"移动端纹理显存怎么算：从 2 GB 机型倒推图集预算","item":"https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/mobile-texture-memory-budget.html">中文</a><a href="../../en/blog/mobile-texture-memory-budget.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">博客</a> / 性能</div>
+  <h1>移动端纹理显存怎么算：从 2 GB 机型倒推图集预算</h1>
+  <p>一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">性能</span><span>2026-12-06</span><span>·</span><span>约 7 分钟</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>先记住三件事</h3><ul><li>未压缩 RGBA 每像素 4 字节，2048² 在开 mipmap 前就是 16 MiB</li><li>mipmap 约增加三分之一，而且驱动可能整条链都分配，哪怕你从不采样</li><li>纹理预算按设备档位定，不按单个资源定</li></ul></div>
+<p>"在我手机上跑得挺顺"是移动开发里最贵的一句话。原因通常是纹理内存：它在启动时就分配好，在只看 CPU 的 profiler 里几乎看不见，而且专挑你没有的机型出问题。</p>
+<h2>先把算术做完</h2>
+<p>未压缩 RGBA8 每像素 4 字节，公式就这么简单，值得手算一遍：</p>
+<div class="table-wrap"><table class="matrix facts">
+<thead><tr><th>贴图</th><th>未压缩 RGBA8</th><th>含 mipmap（×1.33）</th><th>ASTC 6×6</th></tr></thead>
+<tbody>
+<tr><td>512 × 512</td><td>1 MiB</td><td>1.33 MiB</td><td>0.12 MiB</td></tr>
+<tr><td>1024 × 1024</td><td>4 MiB</td><td>5.33 MiB</td><td>0.47 MiB</td></tr>
+<tr><td>2048 × 2048</td><td>16 MiB</td><td>21.3 MiB</td><td>1.86 MiB</td></tr>
+<tr><td>4096 × 4096</td><td>64 MiB</td><td>85.3 MiB</td><td>7.45 MiB</td></tr>
+</tbody></table></div>
+<p>四张 2048² 不压缩就是 64 MiB，开 mipmap 到 85 MiB。在 2 GB 机型上，系统和应用堆已经吃掉大部分内存，这个数字占掉了你能用的相当大一块。同样四张图集换成 ASTC 6×6，大约 7.4 MiB。</p>
+<h2>把设备档位换算成预算</h2>
+<p>不要按资源做预算，按档位做，再往下分。2D 或 2.5D 游戏可以参考：</p>
+<ul><li><strong>2 GB 机型：</strong>常驻纹理控制在 100–120 MiB 以内，单张图集不超过 2048²，并假设低内存回收随时会来。</li><li><strong>4–6 GB 机型：</strong>200–250 MiB 比较现实，4096² 可以尝试，但要算上加载时间。</li><li><strong>8 GB 以上：</strong>瓶颈从内存转到下载体积和填充率。</li></ul>
+<p>这些是起点不是标准。真正有效的数字，是在你自己最差的那台机器上、开着系统内存工具、连续玩十分钟之后测出来的——不是主菜单里的那个值。</p>
+<h2>预算花在哪三处</h2>
+<ol><li><strong>格式。</strong>RGBA8 换 ASTC 6×6 大约是 9 倍压缩，其他任何手段都到不了这个量级。</li><li><strong>尺寸。</strong>长宽各减半，内存降到四分之一。一张 40% 空着的 2048² 图集，本来就该拆成 1024²。</li><li><strong>常驻。</strong>战斗中加载一张菜单图集，开销和换一张更大的图集一样。按场景拆，并显式卸载。</li></ol>
+<p>mipmap 比较尴尬：它增加三分之一，而且在部分移动 GPU 上整条链都会分配，不管你有没有采样。始终按原尺寸绘制的 UI 图集，关掉 mipmap 往往是正确选择；随距离缩小的场景贴图则不能关——关了之后那种闪烁，各向异性过滤也救不回来。</p>
+<h2>图集尺寸的陷阱</h2>
+<p>图集越大，draw call 越少，所以团队喜欢把所有东西塞进一张 4096²。这笔交易真实存在，但经常被算错：4096² 会整张加载，哪怕当前场景只用到十分之一；而且在 2048 上限的机型上直接失败。按上下文拆成两张 2048²，在内存峰值和兼容性上通常都更好。</p>
+<blockquote>如果一张图集压缩后仍然放不进预算，答案几乎总是"拆开"，而不是"压得更狠"。</blockquote>
+<h2>发布前能做的检查</h2>
+<ol><li>列出构建里所有贴图，标上尺寸与格式。</li><li>分别算出未压缩和压缩后的体积，和档位预算对比。</li><li>把超过 2048² 的逐张标出来，给出明确理由。</li><li>检查 UI 图集的填充率，低于 70% 就是拆分候选。</li><li>在最差机型上跑十分钟并记录内存，和估算值对照。对不上时，错的是估算，不是设备。</li></ol>
+<h2>这套算法不覆盖什么</h2>
+<p>渲染目标、阴影图和后期缓冲同样吃内存，而且经常比贴图集合更大。这里只算你打包的资源。另外，驱动可能对分配做对齐填充，这也说明为什么要实测而不是只信表格。</p>
+<p>相关阅读：<a href="mipmap-and-platform-limits.html">mipmap 与平台尺寸限制</a>、<a href="dds-bc-texture-compression.html">DDS 与 BC 格式</a>、<a href="unity-sprite-atlas-workflow.html">Unity 图集流程</a>。生成这些图集的批量工具见<a href="../features.html">功能页</a>与<a href="../pricing.html">定价页</a>。</p>
+<div class="post-nav"><a class="prev" href="dds-bc-texture-compression.html">← DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术</a><span></span></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>支持 Windows 10 / 11（x64）直接安装，界面含中文与英文。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

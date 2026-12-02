@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice | TexForge Blog</title>
+<meta name="description" content="Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.">
+<meta name="keywords" content="Compression, TexForge, texture atlas, batch image processing">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice | TexForge Blog">
+<meta property="og:description" content="Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice | TexForge Blog">
+<meta name="twitter:description" content="Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice","description":"Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["Compression","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/index.html"},{"@type":"ListItem","position":3,"name":"DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice","item":"https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/dds-bc-texture-compression.html">中文</a><a href="../../en/blog/dds-bc-texture-compression.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Compression</div>
+  <h1>DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice</h1>
+  <p>Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Compression</span><span>2026-12-04</span><span>·</span><span>7 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>BC formats are fixed-rate: the size is decided by bits per pixel, not by image content</li><li>BC1 has no smooth alpha, BC3 does, BC7 does both well — pick by content</li><li>The sRGB flag is not cosmetic; the wrong setting changes the rendered colours</li></ul></div>
+<p>"Convert to DDS" sounds like one operation. It is really a choice between half a dozen formats with different bit rates, different alpha behaviour and different failure modes. Getting it wrong usually does not crash anything — it just makes the art look slightly worse, or makes a 4 MB texture occupy 16 MB, and nobody notices until the build is too big.</p>
+<h2>The size arithmetic</h2>
+<p>Block-compressed formats store a fixed number of bits per 4×4 block, so the file size is predictable before you convert anything. For a 1024×1024 texture:</p>
+<div class="table-wrap"><table class="matrix facts">
+<thead><tr><th>Format</th><th>Bits / pixel</th><th>1024² size</th><th>Alpha</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>RGBA32 (uncompressed)</td><td>32</td><td>4 MB</td><td>8-bit</td><td>Pixel art, hard-edged UI</td></tr>
+<tr><td>BC1 / DXT1</td><td>4</td><td>0.5 MB</td><td>1-bit only</td><td>Opaque albedo, cutout foliage</td></tr>
+<tr><td>BC3 / DXT5</td><td>8</td><td>1 MB</td><td>8-bit</td><td>Soft alpha, legacy pipelines</td></tr>
+<tr><td>BC4</td><td>4</td><td>0.5 MB</td><td>single channel</td><td>Height, roughness, AO masks</td></tr>
+<tr><td>BC5</td><td>8</td><td>1 MB</td><td>two channels</td><td>Normal maps (XY, Z reconstructed)</td></tr>
+<tr><td>BC6H</td><td>8</td><td>1 MB</td><td>none</td><td>HDR environment maps</td></tr>
+<tr><td>BC7</td><td>8</td><td>1 MB</td><td>8-bit, high quality</td><td>UI gradients, hero textures</td></tr>
+</tbody></table></div>
+<p>Two consequences follow. A texture that goes from RGBA32 to BC1 shrinks to one eighth; the same texture to BC7 shrinks to one quarter. And because the rate is fixed, converting a flat colour image to BC7 wastes space compared with BC1 — the format does not adapt to content.</p>
+<h2>Alpha is where BC1 fails</h2>
+<p>BC1 keeps one bit of alpha: a pixel is either fully opaque or fully transparent. That is fine for cutout foliage and hard-edged masks, and wrong for anything with a soft edge — drop shadows, glow, anti-aliased text. The usual symptom is a jagged halo that looks like a resolution problem but is actually an alpha problem.</p>
+<p>BC3 stores a separate 8-bit alpha channel and costs twice the bits. BC7 keeps high-quality alpha at the same 8 bits per pixel with better colour, which is why it has largely replaced BC3 on desktop. On platforms without BC7 support, BC3 remains the fallback.</p>
+<h2>Normal maps: BC5, not BC1</h2>
+<p>A normal map stores a direction, not a colour. Compressing it with a colour format introduces hue shifts that become visible lighting errors. BC5 keeps two channels at higher precision and lets the shader reconstruct the third component, which is why it is the standard choice. Legacy DXT5nm packs X into alpha and Y into green; it works, but it is a convention you have to remember, and mixing it up with straight BC3 produces lighting that looks subtly wrong from one direction.</p>
+<h2>The sRGB flag is not cosmetic</h2>
+<p>Colour textures are authored in sRGB and must be marked sRGB so the GPU linearises them on sample. Data textures — normal, roughness, metallic, height — must be linear. Marking a roughness map as sRGB darkens or brightens the whole material in a way that is hard to trace back, because nothing errors; the values are simply interpreted in the wrong space.</p>
+<blockquote>A quick check that catches most of these bugs: open the material on a grey sphere and rotate the light. If the highlight moves but the surface brightness shifts as well, suspect a colour-space flag.</blockquote>
+<h2>When DDS is the wrong answer</h2>
+<ul><li><strong>Pixel art and 1 px lines.</strong> 4×4 blocks turn crisp edges into mush; keep PNG and reduce the texture count.</li><li><strong>Small icons under 256 px.</strong> Fixed overhead per block dominates; the saving is not worth the artefacts.</li><li><strong>Text atlases.</strong> Font rendering depends on sharp alpha; compressed text looks dirty at small sizes.</li><li><strong>Anything edited at runtime.</strong> Block-compressed textures are not designed to be written back per frame.</li></ul>
+<h2>Doing it in bulk without surprises</h2>
+<ol><li>Group by content type first — albedo, normal, mask, UI — because each group needs a different format.</li><li>Run the conversion as a batch action with the format fixed per group, not per file; per-file decisions do not survive a re-export.</li><li>Compare a before/after render, not the file size. A 0.5 MB texture that ruins the skybox is not a saving.</li><li>Record the format and the sRGB flag in the asset report so the next person can audit the build.</li></ol>
+<p>Related reading: <a href="compression-and-target-size.html">compression and target size</a>, <a href="normal-map-channel-packing.html">normal maps and channel packing</a>, and <a href="engine-export-formats.html">engine export formats</a>. TexForge handles the conversion as one of its 113 batch actions — see the <a href="../features.html">feature list</a> or the <a href="../pricing.html">price and Store details</a>.</p>
+<div class="post-nav"><a class="prev" href="unity-sprite-atlas-workflow.html">← Unity sprite atlas workflow: padding, max size and compression that do not backfire</a><a class="next" href="mobile-texture-memory-budget.html">Texture memory on mobile: the arithmetic behind a 2 GB device →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

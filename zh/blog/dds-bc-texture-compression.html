@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术 | TexForge Blog</title>
+<meta name="description" content="每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。">
+<meta name="keywords" content="压缩, TexForge, texture atlas, batch image processing">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术 | TexForge Blog">
+<meta property="og:description" content="每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术 | TexForge Blog">
+<meta name="twitter:description" content="每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/hero.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术","description":"每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"zh-Hans","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html"},"image":"https://texforge-4tg.pages.dev/assets/img/hero.png","keywords":["压缩","TexForge","texture atlas","batch image processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://texforge-4tg.pages.dev/zh/blog/index.html"},{"@type":"ListItem","position":3,"name":"DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术","item":"https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/dds-bc-texture-compression.html">中文</a><a href="../../en/blog/dds-bc-texture-compression.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">博客</a> / 压缩</div>
+  <h1>DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术</h1>
+  <p>每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">压缩</span><span>2026-12-04</span><span>·</span><span>约 7 分钟</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>先记住三件事</h3><ul><li>BC 格式是固定码率：体积由每像素位数决定，与画面内容无关</li><li>BC1 没有平滑 alpha，BC3 有，BC7 两者都好——按内容选</li><li>sRGB 标记不是装饰，标错会直接改变最终颜色</li></ul></div>
+<p>"转成 DDS"听起来是一个动作，实际是在六种格式之间做选择，它们的码率、alpha 行为和出错方式都不一样。选错的后果通常不是崩溃：要么画面悄悄变差一点，要么一张 4 MB 的贴图占了 16 MB，直到包体超标才有人发现。</p>
+<h2>体积算术</h2>
+<p>块压缩按 4×4 像素块存固定位数，所以在转换之前就能算出体积。以 1024×1024 为例：</p>
+<div class="table-wrap"><table class="matrix facts">
+<thead><tr><th>格式</th><th>每像素位数</th><th>1024² 体积</th><th>Alpha</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td>RGBA32（不压缩）</td><td>32</td><td>4 MB</td><td>8 位</td><td>像素画、硬边 UI</td></tr>
+<tr><td>BC1 / DXT1</td><td>4</td><td>0.5 MB</td><td>仅 1 位</td><td>不透明 albedo、镂空植被</td></tr>
+<tr><td>BC3 / DXT5</td><td>8</td><td>1 MB</td><td>8 位</td><td>软边 alpha、老管线</td></tr>
+<tr><td>BC4</td><td>4</td><td>0.5 MB</td><td>单通道</td><td>高度、粗糙度、AO 遮罩</td></tr>
+<tr><td>BC5</td><td>8</td><td>1 MB</td><td>双通道</td><td>法线贴图（存 XY，重建 Z）</td></tr>
+<tr><td>BC6H</td><td>8</td><td>1 MB</td><td>无</td><td>HDR 环境贴图</td></tr>
+<tr><td>BC7</td><td>8</td><td>1 MB</td><td>8 位，质量高</td><td>UI 渐变、主视觉贴图</td></tr>
+</tbody></table></div>
+<p>由此得到两个结论：RGBA32 转 BC1 是缩到八分之一，转 BC7 是缩到四分之一；而因为码率固定，把一张纯色图转成 BC7 相比 BC1 纯属浪费——格式不会随内容自适应。</p>
+<h2>BC1 的问题在 alpha</h2>
+<p>BC1 只保留 1 位 alpha：要么全不透明，要么全透明。镂空植被和硬边遮罩没问题，但软边内容一定出事——投影、辉光、抗锯齿文字。典型症状是锯齿状的光晕，看起来像分辨率不够，实际是 alpha 精度不够。</p>
+<p>BC3 单独存 8 位 alpha，代价是码率翻倍。BC7 用同样的 8 bit/像素给出更好的颜色和高质量 alpha，所以桌面端基本已经替代 BC3；不支持 BC7 的平台仍退回 BC3。</p>
+<h2>法线贴图用 BC5，不要用 BC1</h2>
+<p>法线贴图存的是方向，不是颜色。用颜色格式压缩会引入色相偏移，最终表现为光照错误。BC5 用更高精度保留两个通道，第三个分量由着色器重建，因此成为标准做法。老管线里的 DXT5nm 把 X 塞进 alpha、Y 塞进绿色通道——能用，但那是一套需要记住的约定，和普通 BC3 混用会让某个方向的光照看起来"说不出哪里不对"。</p>
+<h2>sRGB 标记不是装饰</h2>
+<p>颜色贴图在 sRGB 空间制作，必须标记为 sRGB，GPU 采样时才会转到线性空间。数据贴图——法线、粗糙度、金属度、高度——必须保持线性。把粗糙度图标成 sRGB，整个材质会不自然地变亮或变暗，而且不会报错，因为数值只是被放进了错误的空间。</p>
+<blockquote>一个能抓住大部分此类问题的检查：把材质放到灰色球上，转动光源。如果高光在动、整体亮度也跟着变，优先怀疑色彩空间标记。</blockquote>
+<h2>什么时候不该用 DDS</h2>
+<ul><li><strong>像素画和 1 px 线条。</strong>4×4 的块会把锐利边缘糊掉，保留 PNG、减少贴图数量更划算。</li><li><strong>256 px 以下的小图标。</strong>块开销占比过高，省下的体积不值画质损失。</li><li><strong>字体图集。</strong>文字渲染依赖锐利 alpha，压缩后小字号会发脏。</li><li><strong>运行时需要写入的贴图。</strong>块压缩格式不是为逐帧回写设计的。</li></ul>
+<h2>批量处理且不出意外</h2>
+<ol><li>先按内容类型分组——albedo、法线、遮罩、UI——每组对应一种格式。</li><li>把格式固定在批量动作上，而不是逐个文件判断；逐文件的决定经不起一次重新导出。</li><li>比较转换前后的渲染结果，而不是只比体积。一张毁掉天空盒的 0.5 MB 贴图不叫节省。</li><li>把格式和 sRGB 标记写进资源报告，让下一个人能审计这次构建。</li></ol>
+<p>相关阅读：<a href="compression-and-target-size.html">压缩与目标体积</a>、<a href="normal-map-channel-packing.html">法线贴图与通道打包</a>、<a href="engine-export-formats.html">引擎导出格式</a>。DDS 转换是 TexForge 113 个批量动作之一，详见<a href="../features.html">功能页</a>与<a href="../pricing.html">定价页</a>。</p>
+<div class="post-nav"><a class="prev" href="unity-sprite-atlas-workflow.html">← Unity 图集制作流程：内边距、最大尺寸与压缩格式怎么定才不返工</a><a class="next" href="mobile-texture-memory-budget.html">移动端纹理显存怎么算：从 2 GB 机型倒推图集预算 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>支持 Windows 10 / 11（x64）直接安装，界面含中文与英文。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>
