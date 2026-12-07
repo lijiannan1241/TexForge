@@ -19,8 +19,8 @@
 <meta property="og:description" content="命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。">
 <meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders">
 <meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-zh.png">
-<meta property="og:image:width" content="1938">
-<meta property="og:image:height" content="1168">
+<meta property="og:image:width" content="820">
+<meta property="og:image:height" content="180">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="article:published_time" content="2026-12-07">
@@ -66,7 +66,7 @@
 <p>命名模板支持这些占位符：{stem} 原文件名、{name} 完整名、{ext} 扩展名、{parent} 上级目录名、{index} 序号、{index0} 四位补零序号、{width}、{height}、{format}、{date} 年月日、{time}。</p>
 <ul><li>按尺寸分档：{stem}_{width}x{height}，同一张图的多档输出天然不重名。</li><li>按顺序出帧：{index0}_{stem}，得到 0001_idle、0002_run，排序即顺序。</li><li>按日期归档：{date}/{stem}，把目录当日志用，一眼看出哪天产的。</li><li>按来源保留：{parent}_{stem}，多个来源目录合并输出时不会互相覆盖。</li></ul>
 <p>不要自己发明「{version}」这类占位符，模板只认上面这些。需要版本号时，用 {date} 或者把版本写进输出目录名。</p>
-<figure class="post-figure"><img src="../../assets/img/blog/batch-naming-and-folders-zh.png" alt="图集打包页：输出目录、格式与批量命名入口" width="1938" height="1168" loading="lazy" decoding="async"><figcaption>图集打包页的输出区：格式、质量、背景色与「批量命名…」「数据格式…」两个入口。命名规则改一次，整批输出跟着变。</figcaption></figure>
+<figure class="post-figure"><img src="../../assets/img/blog/batch-naming-and-folders-zh.png" alt="图集打包页：输出目录、格式与批量命名入口" width="820" height="180" loading="lazy" decoding="async"><figcaption>图集打包页的输出区：格式、质量、背景色与「批量命名…」「数据格式…」两个入口。命名规则改一次，整批输出跟着变。</figcaption></figure>
 <h2>重名会发生什么</h2>
 <p>如果模板算出来的名字已经存在，程序会自动加数字后缀（_1、_2）而不是静默覆盖。这个行为是保护，不是便利：它意味着你的模板在某个维度上不够唯一，需要补一个占位符。</p>
 <p>常见原因是只用了 {stem} 而输入来自多个目录，两个目录里都有 icon.png。这时候加 {parent} 就解决了。另一个原因是同一批里同时输出两种格式却把 {format} 漏掉了。</p>

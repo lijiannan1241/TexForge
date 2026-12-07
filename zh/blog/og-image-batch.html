@@ -19,8 +19,8 @@
 <meta property="og:description" content="每篇文章一张分享图，靠的不是设计稿，而是把尺寸、文字位置和体积写成一条可重复执行的规则。">
 <meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/og-image-batch">
 <meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/og-image-batch-zh.png">
-<meta property="og:image:width" content="1900">
-<meta property="og:image:height" content="150">
+<meta property="og:image:width" content="1300">
+<meta property="og:image:height" content="180">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="article:published_time" content="2026-12-07">
@@ -66,7 +66,7 @@
 <p>这里有个容易踩的坑：标题条动作不是把文字压在图上，而是在图片下方追加一条色带，画布高度会增加。也就是说，如果你先做成 1200×630 再加标题条，成品会变成 1200×700 左右，分享时被平台二次裁切，标题就没了。</p>
 <p>正确顺序是反过来算：目标 1200×630，色带想占 70 像素，那么底图先做成 1200×560，标题条的高度比例设成 70/560 ≈ 0.125，输出正好 630。</p>
 <ul><li>底图：crop_ratio 1.91:1 后 resize 到 1200 宽，再裁到 1200×560。</li><li>色带：caption_bar，height_ratio 0.125，bar_color 用品牌色带 90% 不透明。</li><li>文字：条内居中，字号由条高自动推算（条高 × 0.55），所以标题越长字越小。</li><li>安全区：左右各留 60 像素，避免某些平台在卡片边缘叠加图标。</li></ul>
-<figure class="post-figure"><img src="../../assets/img/blog/og-image-batch-zh.png" alt="输出区完整设置：格式、质量、目标体积与命名规范" width="1900" height="150" loading="lazy" decoding="async"><figcaption>输出区：格式与目标体积在这里定，命名规范把文章 slug 带进文件名，一张底图对应一张卡片。</figcaption></figure>
+<figure class="post-figure"><img src="../../assets/img/blog/og-image-batch-zh.png" alt="输出区完整设置：格式、质量、目标体积与命名规范" width="1300" height="180" loading="lazy" decoding="async"><figcaption>输出区：格式、质量、压缩级别与目标体积在这里定，一张底图对应一张卡片。</figcaption></figure>
 <h2>写成流水线，而不是写成流程文档</h2>
 <p>把上面四步写成 .tfpipe.json，标题作为参数替换。这样每篇文章只要复制一份、改两行：inputs 指向那张底图，caption_bar 的 text 换成标题。</p>
 <pre><code>{

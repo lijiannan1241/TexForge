@@ -57,11 +57,11 @@ JOBS: dict[str, dict[str, tuple[Path, str | None, Path, Path]]] = {
         "en": (BATCH_EN, "920:170:540:785", BATCH_EN, TOOLS_EN),
     },
     "og-image-batch": {
-        "zh": (BATCH_ZH, "1900:150:20:865", BATCH_ZH, PARAMS_ZH),
-        "en": (BATCH_EN, "1890:170:30:785", BATCH_EN, ATLAS_EN),
+        "zh": (BATCH_ZH, "1300:180:40:860", BATCH_ZH, PARAMS_ZH),
+        "en": (BATCH_EN, "1250:170:30:785", BATCH_EN, ATLAS_EN),
     },
     "batch-naming-and-folders": {
-        "zh": (PARAMS_ZH, None, PARAMS_ZH, BATCH_ZH),
+        "zh": (PARAMS_ZH, "820:180:40:835", PARAMS_ZH, BATCH_ZH),
         "en": (BATCH_EN, "760:170:1130:785", ATLAS_EN, BATCH_EN),
     },
     "unpack-atlas-to-sprites": {
