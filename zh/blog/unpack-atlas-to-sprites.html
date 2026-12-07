@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>接手别人的图集：把 atlas 拆回散图，而不是重新画一遍 | TexForge 博客</title>
+<meta name="description" content="外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。">
+<meta name="keywords" content="图集拆分, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="接手别人的图集：把 atlas 拆回散图，而不是重新画一遍 | TexForge 博客">
+<meta property="og:description" content="外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-zh.png">
+<meta property="og:image:width" content="1938">
+<meta property="og:image:height" content="1168">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="接手别人的图集：把 atlas 拆回散图，而不是重新画一遍 | TexForge 博客">
+<meta name="twitter:description" content="外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"接手别人的图集：把 atlas 拆回散图，而不是重新画一遍","description":"外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-zh.png","keywords":["图集拆分","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"接手别人的图集：把 atlas 拆回散图，而不是重新画一遍","item":"https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/unpack-atlas-to-sprites.html" class="active">中文</a><a href="../../en/blog/unpack-atlas-to-sprites.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / 图集拆分</div>
+  <h1>接手别人的图集：把 atlas 拆回散图，而不是重新画一遍</h1>
+  <p>外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">图集拆分</span><span>2026-12-07</span><span>·</span><span>5 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>能读回 24 种导出格式写出的文件，也认 TexturePacker 的 plist v2/v3</li><li>大图路径失效时用 --image 显式指定</li><li>裁剪偏移与旋转必须一起还原，否则拼回去会错位</li></ul></div>
+<p>接手一个项目的资源，常见两种局面。第一种：外包交付了一堆 png，加一个 .plist 或 .json 描述文件，散图已经没了。第二种：老项目只留下打包好的图集，连描述文件都不全，源码里硬编码着坐标。</p>
+<p>两种局面的第一反应都是「让美术重新切一遍」。但重新切意味着重新对齐、重新命名、重新对九宫格，一轮下来两三天，还容易和旧版的视觉细节产生偏差。更省事的路径是反着来：从图集和描述文件里把散图拆出来。</p>
+<h2>拆的是文件，还原的是语义</h2>
+<p>图集不是一张大图加一堆坐标那么简单。每个精灵在打包时可能做过三件事：裁掉透明边（trim）、旋转 90 度省空间（rotate）、记录原始尺寸与偏移（source size / offset）。拆的时候如果只按矩形抠图，得到的是被裁过的碎片，拼回场景就会错位。</p>
+<ul><li>trim：抠出来的图比原图小，必须按记录的偏移放回原尺寸画布。</li><li>rotate：图集里是横躺的，拆出来要转回正立。</li><li>source size：决定拆出来的画布多大，缺了它只能得到裁剪后的尺寸。</li></ul>
+<p>所以判断一个拆分工具好不好用，不看它能不能抠图，看它认不认这些字段。只认 x/y/w/h 的工具，遇到 trim 过的图集就废了。</p>
+<figure class="post-figure"><img src="../../assets/img/blog/unpack-atlas-to-sprites-zh.png" alt="数据导出引擎面板：24 种引擎数据格式的勾选列表" width="1938" height="1168" loading="lazy" decoding="async"><figcaption>数据导出引擎：这 24 种格式写出的描述文件，拆分器都能读回来。这也是「拆得动」的前提——格式是同一套定义。</figcaption></figure>
+<h2>一条命令，三种参数</h2>
+<p>基本用法只给描述文件和输出目录。图片默认在描述文件同目录下按记录的名字找；找不到就报错，这时候用 --image 显式指过去。</p>
+<pre><code># 最常见：描述文件与大图同名同目录
+texforge unpack out/atlas/atlas_0.json -o out/sprites
+
+# 大图被改过名或挪过位置
+texforge unpack vendor/ui.plist -o out/ui --image vendor/ui.png
+
+# 非标准 JSON：帧数据藏在一个键下面
+texforge unpack vendor/custom.json -o out/custom --key frames</code></pre>
+<p>第三种情况值得多说一句。标准导出器写的是顶层 frames 或 textures，但第三方工具可能把数据塞在 meta.frames、atlas.frames 之类的位置。--key 就是告诉拆分器「从哪个键往下找帧数组」，不用手改 JSON。</p>
+<p>想先确认拆得对不对，加 --json，它会输出拆出的数量和文件清单，不写盘之前就能判断。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/unpack-atlas-to-sprites-zh-poster.jpg"><source src="../../assets/video/blog/unpack-atlas-to-sprites-zh.mp4" type="video/mp4"></video><figcaption>图集工具箱与图集打包两个工作区的切换：拆分与打包是同一套坐标定义的两种方向。</figcaption></figure>
+<h2>认哪些格式</h2>
+<p>拆分器认的是「本工程 24 种导出器写出的文件」，包括 JSON hash、JSON array、XML、plist（cocos2d v3 与 v2）、CSV、atlas 文本，以及 Unity、Godot 3/4、Unreal、Spine、LibGDX、Phaser 2/3、PixiJS、Egret、LayaAir、Starling、SpriteKit、微信小游戏等引擎的描述文件。另外兼容 TexturePacker 常见的 cocos2d plist v2/v3 与 Starling XML。</p>
+<p>这条兼容性是有边界的：它认的是「格式」，不是「任意第三方私有扩展」。如果对方在标准字段之外加了自定义语义（比如把动画帧序列编码进 frame 名字），拆出来只能保证几何正确，语义要自己补。</p>
+<blockquote>接手资源时最先该问的不是「有没有源文件」，而是「有没有描述文件」。有大图没描述，等于有一堆碎片没有图纸。</blockquote>
+<h2>拆完先做三件核对</h2>
+<ol><li>数量：拆出的文件数是否等于描述文件里的帧数，少一个都说明有帧没被识别。</li><li>尺寸：抽查几张带 trim 的精灵，拆出来的画布是否等于记录的 source size。</li><li>命名：文件名是否与描述文件里的键一致，这决定后续能不能按名字对回场景。</li></ol>
+<p>核对完再进下一步。如果目标是改图后重新打包，就在拆出来的目录上直接跑 pack，坐标会自动重算；如果目标是把散图交回美术，就把拆分结果连同原始描述文件一起归档——描述文件里的偏移信息，是散图本身没有的。</p>
+<h2>小结</h2>
+<p>拆图集不是「抠图脚本」，而是一次逆向还原：把打包时丢掉的信息（偏移、旋转、原尺寸）按描述文件补回去。工具能读的格式越多，你接手别人资源时的谈判空间就越大。</p>
+<div class="post-nav"><a class="prev" href="texture-asset-audit-csv.html">← 贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完</a><a class="next" href="batch-naming-and-folders.html">批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

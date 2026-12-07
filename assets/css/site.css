@@ -181,6 +181,17 @@ section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom
 .prose pre code { background: none; padding: 0; color: inherit; }
 .prose img { border-radius: 12px; border: 1px solid var(--line); margin: 18px 0; }
 
+/* 文章内嵌的配图与演示视频 */
+.post-figure, .post-video { margin: 26px 0 30px; }
+.post-figure img { display: block; width: 100%; height: auto; margin: 0 0 10px; }
+.post-video video {
+  display: block; width: 100%; height: auto; margin: 0 0 10px;
+  border-radius: 12px; border: 1px solid var(--line); background: #06131f;
+}
+.post-figure figcaption, .post-video figcaption {
+  font-size: 13.5px; line-height: 1.6; color: var(--muted); text-align: center;
+}
+
 .article-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); align-items: center; }
 .tag { background: rgba(34,211,238,.12); color: #0e7490; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
 

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch | TexForge Blog</title>
+<meta name="description" content="Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.">
+<meta name="keywords" content="Pixel art, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch | TexForge Blog">
+<meta property="og:description" content="Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-en.png">
+<meta property="og:image:width" content="1938">
+<meta property="og:image:height" content="1168">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch | TexForge Blog">
+<meta name="twitter:description" content="Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch","description":"Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-en.png","keywords":["Pixel art","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch","item":"https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/pixel-art-integer-scaling.html">中文</a><a href="../../en/blog/pixel-art-integer-scaling.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Pixel art</div>
+  <h1>Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch</h1>
+  <p>Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Pixel art</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Detect the fake resolution first, then decide upscale or restore 1:1</li><li>Nearest preserves edges; box is for downscaling only</li><li>Palette preservation is easier to forget than the factor</li></ul></div>
+<p>The rule for pixel art is simple: one logical pixel must map to an integer number of physical pixels. What breaks it is rarely scaling itself — it is scaling to 1.5× with bilinear interpolation, so some pixels occupy two screen pixels and others one, edges pick up grey transitions, and the look goes from pixel art to blur.</p>
+<p>The subtler failure is fake resolution. An artist draws on a 16×16 canvas, then exports at 256×256 so it is visible in a chat window. The result looks like pixel art but every logical pixel is already a 16×16 block. Pack that directly and your atlas is 256 times larger in area than it needs to be.</p>
+<h2>Detect first, scale second</h2>
+<p>There is a detect-and-restore mode: scan the image, decide whether it is an integer upscale of something smaller, and if so restore the real resolution. The check compares a subsampled reconstruction against the original for each candidate factor, from largest down, and takes the first exact match.</p>
+<p>On the command line, --factor 0 triggers it. This is not thumbnailing; it removes the fake resolution the export added:</p>
+<pre><code># Detect fake resolution and restore to 1:1
+texforge game pixel art/sprites/ -o art/native --factor 0 -r
+
+# Then upscale by an integer factor
+texforge game pixel art/native/ -o art/4x --factor 4 --method nearest -r
+
+# Or name a target size and let it pick the closest integer factor
+texforge game pixel art/native/ -o art/target --target 128x128 -r</code></pre>
+<figure class="post-figure"><img src="../../assets/img/blog/pixel-art-integer-scaling-en.png" alt="Pixel-art panel with scale mode, factor, target size, resampling and keep-palette" width="1938" height="1168" loading="lazy" decoding="async"><figcaption>The pixel-art panel: scale mode includes detect-and-restore, while factor, target size, resampling and keep-palette are four independent switches.</figcaption></figure>
+<h2>The factor can be negative</h2>
+<p>A factor above 1 upscales by an integer multiple, 0 triggers detection, and a negative value downscales by 1/|factor| — --factor -2 halves the image. Downscaling pixel art is lossy, so use it for previews, never for shipping assets.</p>
+<p>There are two resampling options with clear jobs. nearest copies pixels and keeps edges perfectly sharp; it is the only correct choice for upscaling. box averages over a region, which reduces shimmer and moiré when shrinking, but produces grey fringes the moment you use it to enlarge.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/pixel-art-integer-scaling-en-poster.jpg"><source src="../../assets/video/blog/pixel-art-integer-scaling-en.mp4" type="video/mp4"></video><figcaption>Switching between game pixel tools and the data exporter: scaling and packing are separate steps, and scaled assets go into the atlas afterwards.</figcaption></figure>
+<h2>The palette is easier to forget than the factor</h2>
+<p>Colour count is part of the design. Interpolate a 16-colour character up and back down and the palette inflates to hundreds of entries; no amount of later reduction returns you to those exact 16 values. That is why keep-palette is on by default: scaling copies pixels and introduces no new colours.</p>
+<p>When you do need to reduce colours — say 256 down to 32 for a platform limit — use palette quantisation rather than scaling: set the target colour count and choose a dither mode. Dithering adds a noise texture, so pixel-art projects usually pick no dither or ordered dither.</p>
+<blockquote>Every pixel-art problem reduces to one sentence: a logical pixel must occupy an integer number of physical pixels. Factor, resampling and palette all exist to keep that true.</blockquote>
+<h2>Batch it, but verify in samples</h2>
+<p>Pixel projects have hundreds of sprites; eyeballing each is impossible. After a batch run, check three signals: does the file count match the input (detection passes non-integer images through unchanged rather than dropping them), do all sizes land on integer multiples, and do five samples enlarged to 800% show hard edges with no grey transition.</p>
+<p>If a few files were not restored, they were probably not integer upscales to begin with — the artist may have scaled by a non-integer amount on export. Those have to be re-exported from source; a tool should not guess.</p>
+<h2>Takeaway</h2>
+<p>There are two legitimate ways to scale pixel art: integer nearest-neighbour, or not at all. What a tool can do is turn detect, upscale and preserve-palette into one repeatable command instead of a judgement call by eye.</p>
+<div class="post-nav"><a class="prev" href="mobile-texture-memory-budget.html">← Texture memory on mobile: the arithmetic behind a 2 GB device</a><a class="next" href="texture-asset-audit-csv.html">Texture audit: naming, sizes, normal orientation and duplicates in one CSV →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

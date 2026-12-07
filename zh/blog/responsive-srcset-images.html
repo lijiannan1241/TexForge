@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算 | TexForge 博客</title>
+<meta name="description" content="srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。">
+<meta name="keywords" content="Web 图片, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算 | TexForge 博客">
+<meta property="og:description" content="srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-zh.png">
+<meta property="og:image:width" content="920">
+<meta property="og:image:height" content="150">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算 | TexForge 博客">
+<meta name="twitter:description" content="srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算","description":"srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-zh.png","keywords":["Web 图片","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算","item":"https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/responsive-srcset-images.html" class="active">中文</a><a href="../../en/blog/responsive-srcset-images.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / Web 图片</div>
+  <h1>响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算</h1>
+  <p>srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Web 图片</span><span>2026-12-07</span><span>·</span><span>6 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>档位按实际断点定，不要照抄 1x/2x</li><li>AVIF 与 WebP 各出一套，用 picture 做回退</li><li>每档单独设体积上限，而不是全局限一个质量值</li></ul></div>
+<p>响应式图片的常见错误是「出一张 2000 像素的大图，让 CSS 去缩」。浏览器确实会缩，但它下载的是完整的大图。在 4G 上，一张 1.2 MB 的首屏图足以把 LCP 拖到三秒以上，而实际显示区域可能只有 640 像素宽。</p>
+<p>正确的做法是提供多个尺寸，让浏览器按视口和设备像素比自己挑。这件事的工程量不在 HTML，而在「怎么稳定地生产四档、两种格式、每档体积都不超标」——这正是批处理该做的部分。</p>
+<h2>档位从断点来，不从倍率来</h2>
+<p>先看你的 CSS 断点。常见的三段式是 640、1024、1440，那么内容区最大宽度大约是 640、960、1360，再加一档给高密度屏。四档 480 / 960 / 1440 / 1920 能覆盖绝大多数内容站，也刚好对上主流图片 CDN 的档位习惯。</p>
+<ul><li>480w：手机竖屏单列，正文插图与卡片缩略图。</li><li>960w：平板与手机横屏，两列布局的单列宽。</li><li>1440w：笔记本，内容区满宽。</li><li>1920w：桌面大屏与 2x 屏的 960 逻辑宽度。</li></ul>
+<p>不要为 2x 单独做一档 3840。真正需要 4K 原图的场景（例如可放大的产品细节图）应该走单独的交互，而不是让每个访客都多下载一倍的字节。</p>
+<figure class="post-figure"><img src="../../assets/img/blog/responsive-srcset-images-zh.png" alt="输出区：质量、压缩级别、目标体积与命名规范" width="920" height="150" loading="lazy" decoding="async"><figcaption>输出区一次只描述一档：质量、目标体积与命名规范。四档就是四份输出配置，用命名模板把宽度写进文件名。</figcaption></figure>
+<h2>两种格式，两轮输出</h2>
+<p>AVIF 在同质量下通常比 WebP 小 20% 到 40%，但编码慢、老设备支持不全；WebP 覆盖广、编码快。稳妥的组合是 AVIF 优先、WebP 回退、JPEG 兜底（可选）。生产上是两轮批处理，输出到两个目录：</p>
+<pre><code># AVIF 一套：速度 6 是质量/耗时平衡点，数字越大越快
+for w in 480 960 1440 1920; do
+  texforge convert src/ -o out/avif --format avif --avif-speed 6 \
+      --resize $w --resize-mode width --quality 55 \
+      --metadata none --pattern &quot;{stem}-${w}w&quot;
+done
+
+# WebP 一套：质量略高，因为 WebP 在低质量段更容易出块
+for w in 480 960 1440 1920; do
+  texforge convert src/ -o out/webp --format webp --quality 78 \
+      --resize $w --resize-mode width \
+      --metadata none --pattern &quot;{stem}-${w}w&quot;
+done</code></pre>
+<p>如果不想写循环，就把四档写成四份 .tfpipe.json，交给 CI 顺序执行。好处是每档的体积上限可以不一样：480 档给 60 KB，1920 档给 380 KB，而不是全局限一个质量值。目标体积用 --target-size 单独加在每一档上。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/responsive-srcset-images-zh-poster.jpg"><source src="../../assets/video/blog/responsive-srcset-images-zh.mp4" type="video/mp4"></video><figcaption>工作区切换：同一批源图可以同时产出网页用的多档图片与游戏用的图集，输出规则互不干扰。</figcaption></figure>
+<h2>HTML 这一端怎么写</h2>
+<p>picture 里 source 按格式优先级排列，img 兜底；srcset 用 w 描述符，sizes 告诉浏览器「在什么视口下实际占多宽」。sizes 写错是响应式图片最常见的失效原因：写错之后浏览器会一律挑最大的那档。</p>
+<pre><code>&lt;picture&gt;
+  &lt;source type=&quot;image/avif&quot;
+          srcset=&quot;img/hero-480w.avif 480w, img/hero-960w.avif 960w,
+                  img/hero-1440w.avif 1440w, img/hero-1920w.avif 1920w&quot;
+          sizes=&quot;(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 720px&quot;&gt;
+  &lt;source type=&quot;image/webp&quot;
+          srcset=&quot;img/hero-480w.webp 480w, img/hero-960w.webp 960w,
+                  img/hero-1440w.webp 1440w, img/hero-1920w.webp 1920w&quot;
+          sizes=&quot;(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 720px&quot;&gt;
+  &lt;img src=&quot;img/hero-960w.webp&quot; alt=&quot;产品界面&quot; width=&quot;1440&quot; height=&quot;810&quot;
+       loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/picture&gt;</code></pre>
+<p>width 与 height 一定要写。它们让浏览器在图片下载完成前就预留好空间，直接消掉 CLS。首屏那张图不要加 loading="lazy"，否则会把 LCP 推后。</p>
+<h2>验收：数一遍，称一遍</h2>
+<p>跑完加 --json，报告里每张图的实际尺寸与体积一目了然。要检查的只有三件事：档数对不对（4 档 × 2 格式 = 8 个文件）、每档体积有没有超预算、文件名里的宽度和实际像素是否一致。</p>
+<blockquote>响应式图片的收益不在「用了 srcset」，而在「最小那档足够小、最大那档只在需要时下载」。</blockquote>
+<h2>小结</h2>
+<p>四档宽度解决「下载多少像素」，两种格式解决「每像素花多少字节」，每档独立的体积上限解决「最坏情况有多坏」。三件事都在批处理里定死，前端只需要照抄 srcset。</p>
+<div class="post-nav"><a class="prev" href="og-image-batch.html">← OG 分享图批量生成：1200×630、标题烧字与安全区的那些细节</a><a class="next" href="batch-watermark-copyright.html">批量水印与版权元数据：文字、图片、平铺三种水印怎么选，才不毁图也不白做 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

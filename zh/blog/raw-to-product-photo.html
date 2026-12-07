@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定 | TexForge 博客</title>
+<meta name="description" content="RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。">
+<meta name="keywords" content="RAW 处理, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定 | TexForge 博客">
+<meta property="og:description" content="RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-zh.png">
+<meta property="og:image:width" content="760">
+<meta property="og:image:height" content="660">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定 | TexForge 博客">
+<meta name="twitter:description" content="RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定","description":"RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-zh.png","keywords":["RAW 处理","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定","item":"https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/raw-to-product-photo.html" class="active">中文</a><a href="../../en/blog/raw-to-product-photo.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / RAW 处理</div>
+  <h1>相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定</h1>
+  <p>RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">RAW 处理</span><span>2026-12-07</span><span>·</span><span>5 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>先看 raw-info，确认拍摄参数与内嵌预览</li><li>七种去马赛克算法在细节与速度之间取舍</li><li>高光恢复和自动提亮是两件事，别一起关掉</li></ul></div>
+<p>电商拍摄常用 RAW，但很多人只把它当成「后期空间更大的 JPEG」：丢进批处理，输出 JPEG，看一眼颜色不对再回去调。问题在于，RAW 到 RGB 之间有一整条解码链，链上每个开关都会改变最终像素，而这条链的参数默认值并不适合商品图。</p>
+<h2>先读，再转</h2>
+<p>拿到一批 RAW，第一步不是转换，而是读。raw-info 会给出拍摄参数和内嵌的预览图，这一步能立刻回答三个问题：这批片子的白平衡是不是同一档、有没有过曝到无法恢复的高光、ISO 高到需不需要先降噪。</p>
+<pre><code>texforge raw-info shoot/IMG_0421.CR3 --thumb preview.jpg</code></pre>
+<p>内嵌预览是相机自己解的图，它代表了「厂商认为这张应该长什么样」。把它和你解出来的结果并排看，能快速发现是解码参数偏了，还是原片本身就欠曝。</p>
+<figure class="post-figure"><img src="../../assets/img/blog/raw-to-product-photo-zh.png" alt="输入面板：文件列表、帧选择与 RAW 显影按钮" width="760" height="660" loading="lazy" decoding="async"><figcaption>输入面板底部的「帧」与「RAW 显影」：多帧 RAW 与动画帧都从同一入口进入解码，解码参数作用在动作栈之前。</figcaption></figure>
+<h2>去马赛克：七种算法的实际差别</h2>
+<p>拜耳阵列每个像素只有一个颜色通道，去马赛克就是猜出另外两个。算法不同，猜法不同，结果是细节锐度、彩色摩尔纹和边缘伪色三者的取舍。命令行里用 --raw-demosaic 选，可选 ahd、aahd、dcb、dht、ppg、vng、linear。</p>
+<ul><li>ahd：默认值，平衡最好，绝大多数商品图直接用这个。</li><li>aahd：ahd 的自适应改进版，细密纹理（织物、编织、拉丝金属）上伪色更少，代价是慢一些。</li><li>dcb、dht：更偏向保留高频细节，适合需要放大看材质的产品，但在高 ISO 下容易放大噪点。</li><li>ppg、vng：更快，适合先出一版给运营挑图，不适合终稿。</li><li>linear：几乎不做自适应，只在需要自己接管后续处理时用。</li></ul>
+<p>实际做法是先拿三张有代表性的片子（细纹理、大面积纯色、带高光反射）各跑一遍 aahd 与 dcb，放大到 200% 看织物边缘和金属高光过渡，选定一个算法后全批统一。不要一批里混用两种算法，否则同一套商品图的质感会不一致。</p>
+<h2>高光恢复与自动提亮</h2>
+<p>这两个开关经常被一起关掉，其实是两件事。自动提亮决定整体调性是否被拉平；高光恢复决定过曝区域是直接切掉（clip）、与原图混合（blend）、按邻域重建（rebuild），还是完全不管（ignore）。</p>
+<p>商品图里最常见的高光是金属件和塑料包装的反光。用 clip 会得到一块死白，用 rebuild 能把渐变找回来但可能引入不自然的色偏。建议先用 blend，再配合降低曝光，比直接 rebuild 更稳。</p>
+<p>如果整批片子的影调本来就一致、你要的是「所见即所得」，加 --raw-no-auto-bright 保留平调，把提亮交给后续的曲线动作。反过来，如果一批片子曝光参差，就让自动提亮先归一，再用统一的效果链收尾。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/raw-to-product-photo-zh-poster.jpg"><source src="../../assets/video/blog/raw-to-product-photo-zh.mp4" type="video/mp4"></video><figcaption>批处理与图集打包两个工作区的切换：RAW 解码参数随流水线一起保存，换机器跑结果一致。</figcaption></figure>
+<h2>速度：什么时候该用半分辨率</h2>
+<p>一批 400 张 45 MP 的 RAW，全分辨率解码可能要跑十几分钟。如果这一轮只是给运营挑图，加 --raw-half-size 用半分辨率解码，速度接近翻倍，挑完再对选中的片子跑全分辨率终稿。半分辨率不是缩略图，它仍然是完整解码链，只是采样减半。</p>
+<p>并发用 -w 控制。RAW 解码是 CPU 密集的，把并发开到物理核心数附近最划算；再往上加，收益会被内存带宽吃掉。</p>
+<h2>输出这一端别浪费前面的功夫</h2>
+<p>RAW 解出来是高位深数据，但商品图最终交付几乎都是 8 位 JPEG 或 WebP。真正决定观感的是解码链和后面的动作栈，而不是输出位深。所以输出端按平台要求来：主图 JPEG 质量 86 到 90、色度采样 4:2:0，需要透明或渐变过渡的用 PNG，网页端用 WebP 或 AVIF。</p>
+<blockquote>同一批商品图，算法统一比算法高级更重要。混着用的结果，是详情页里五张图的织物质感各不相同。</blockquote>
+<h2>小结</h2>
+<p>RAW 直出的关键不在「转不转」，而在三件事有没有定死：去马赛克算法、高光恢复模式、自动提亮开关。把这三项写进预设，剩下的尺寸、水印、体积都只是输出规则。下次换一批片子，改的只有输入目录。</p>
+<div class="post-nav"><a class="prev" href="batch-watermark-copyright.html">← 批量水印与版权元数据：文字、图片、平铺三种水印怎么选，才不毁图也不白做</a><a class="next" href="product-image-spec-matrix.html">一张商品图出五套平台规格：尺寸矩阵、命名与体积怎么一次跑完 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

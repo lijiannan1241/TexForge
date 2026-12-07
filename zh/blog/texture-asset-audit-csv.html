@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完 | TexForge 博客</title>
+<meta name="description" content="规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。">
+<meta name="keywords" content="资产体检, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完 | TexForge 博客">
+<meta property="og:description" content="规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-zh.png">
+<meta property="og:image:width" content="1366">
+<meta property="og:image:height" content="768">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完 | TexForge 博客">
+<meta name="twitter:description" content="规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完","description":"规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-zh.png","keywords":["资产体检","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完","item":"https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/texture-asset-audit-csv.html" class="active">中文</a><a href="../../en/blog/texture-asset-audit-csv.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / 资产体检</div>
+  <h1>贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完</h1>
+  <p>规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">资产体检</span><span>2026-12-07</span><span>·</span><span>5 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>只读扫描，绝不修改源文件</li><li>命名、配对、尺寸、位深、像素栅格、法线、重复七类问题一次出结论</li><li>有 error 时退出码非 0，可以直接当 CI 门禁</li></ul></div>
+<p>每个团队都有一份资源规范文档：贴图前缀 T_、法线贴图后缀 _N、移动端不超过 2048、必须 2 的幂、命名不能有空格。文档写完就没人看了，直到打包那天发现三张法线贴图是反的，整个光照全错。</p>
+<p>规范要生效，得变成一次能跑、能出结论、能拦住流程的动作。资产体检就是这件事：只读扫描一批贴图，按规则逐张判定，输出一份能贴进工单的 CSV。</p>
+<h2>七类问题，一次查完</h2>
+<ul><li>命名：前缀、大小写风格、最大长度、是否含非法字符。</li><li>配对：法线、ORM、粗糙度贴图是否与基础色贴图成套，缺一张就会在引擎里露馅。</li><li>尺寸：是否超过平台上限，是否满足 POT 要求（可向上、向下或就近取整检查）。</li><li>位深与模式：HDR 数据（16/32 位浮点）在压缩前必须转 8 位，否则编码器会静默降级。</li><li>像素栅格：识别像素画是否被导出成非整数倍分辨率，这是像素风项目最常见的隐性错误。</li><li>法线朝向：法线贴图的绿通道方向是否与目标引擎一致（OpenGL 与 DirectX 相反）。</li><li>重复：内容完全相同但文件名不同的贴图，通常在合并分支时产生。</li></ul>
+<figure class="post-figure"><img src="../../assets/img/blog/texture-asset-audit-csv-zh.png" alt="资产体检面板：素材目录、平台上限、POT 修正、必需前缀与结论表格" width="1366" height="768" loading="lazy" decoding="async"><figcaption>资产体检面板：素材目录、平台上限、POT 修正策略、必需前缀与两个可关的深检查。表格五列对应文件、尺寸、类型、结论与问题。</figcaption></figure>
+<h2>一条命令跑完，八列出结论</h2>
+<p>命令行把同一套规则参数化。下面这条按「PC 平台、必须 T_ 前缀、小写命名、不超过 64 字符、不做 POT 强制」检查整个目录，并把结果写成 CSV：</p>
+<pre><code>texforge game audit art/ -r \
+    --prefix T_ --case lower --max-length 64 \
+    --platform pc --pot none \
+    --csv audit-2026-12-07.csv</code></pre>
+<p>平台参数决定尺寸上限：mobile_low 是 1024，mobile 与 switch 是 2048，web 与 console 是 4096，pc 是 8192。POT 策略有四种：none 不检查、up 向上取整、down 向下取整、nearest 就近取整——检查的是「如果按这个策略修正，尺寸会变成多少」，不会真的改图。</p>
+<p>CSV 的八列是固定的：file、kind、width、height、mode、bytes、severity、issues。severity 分 error、warn、info 三级，issues 列把同一张图的所有问题用分隔符拼在一起，所以一行就是一张图的完整判决。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/texture-asset-audit-csv-zh-poster.jpg"><source src="../../assets/video/blog/texture-asset-audit-csv-zh.mp4" type="video/mp4"></video><figcaption>资产体检与数据导出引擎两个标签页：体检只读，导出才写盘，两件事不混在一起。</figcaption></figure>
+<h2>只读这件事很重要</h2>
+<p>体检过程中不会修改任何源文件，也不会移动、重命名、删除。原因是这类扫描经常跑在美术的工作目录上，一旦「顺手帮你修好」，出问题时没人能说清是扫描改的还是人改的。</p>
+<p>所以修正永远是另一件事：体检给结论，批处理按结论改。比如体检发现 12 张图超过 2048，就用一条缩放命令处理这 12 张，而不是让体检工具自己动手。</p>
+<blockquote>规范的执行力不来自文档的措辞，而来自「有没有一条命令能在提交前把它跑一遍」。</blockquote>
+<h2>接进 CI 的正确姿势</h2>
+<p>有 error 时退出码非 0，只有 warning 时返回 0。这意味着 CI 里不需要解析 CSV 就能拦住问题：命令失败就中断构建，把 CSV 当构建产物上传，谁改坏的谁去看。</p>
+<p>两个性能开关要会用。--no-pixel-check 关掉像素栅格探测，--no-normal-check 关掉法线朝向检查。这两项都要真正打开图片读像素，是最慢的部分；日常提交检查可以只跑命名与尺寸，发版前再跑全量。</p>
+<p>如果想把结果接进看板，用 --json 输出结构化数据，字段与 CSV 一致，只是嵌套成对象，省掉一次解析。</p>
+<h2>从「查出来」到「不再出现」</h2>
+<p>体检的价值不是这一批干净，而是让同类问题不再重复发生。做法是把 CSV 里出现频次最高的那一类问题，变成批处理预设里的一个固定动作：命名不合规就把命名模板定死，尺寸超标就把缩放动作加进导出预设，法线朝向错了就在导出时统一翻转。</p>
+<p>几轮之后，体检报告会从「一屏红色」变成「只有 info」，那才说明规范真的落地了。</p>
+<h2>小结</h2>
+<p>资产体检把「规范」从一句口号变成一次扫描：七类问题、八列结论、一个退出码。它不修图，只负责让问题在进包之前暴露。</p>
+<div class="post-nav"><a class="prev" href="pixel-art-integer-scaling.html">← 像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原</a><a class="next" href="unpack-atlas-to-sprites.html">接手别人的图集：把 atlas 拆回散图，而不是重新画一遍 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

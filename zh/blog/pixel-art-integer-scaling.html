@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原 | TexForge 博客</title>
+<meta name="description" content="像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。">
+<meta name="keywords" content="像素画, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原 | TexForge 博客">
+<meta property="og:description" content="像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-zh.png">
+<meta property="og:image:width" content="1938">
+<meta property="og:image:height" content="1168">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原 | TexForge 博客">
+<meta name="twitter:description" content="像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原","description":"像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/pixel-art-integer-scaling-zh.png","keywords":["像素画","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原","item":"https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/pixel-art-integer-scaling.html" class="active">中文</a><a href="../../en/blog/pixel-art-integer-scaling.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / 像素画</div>
+  <h1>像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原</h1>
+  <p>像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">像素画</span><span>2026-12-07</span><span>·</span><span>4 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>先探测假分辨率，再决定放大还是还原 1:1</li><li>最近邻保边，box 只在缩小时用</li><li>保留调色板比放大倍数更容易被忽略</li></ul></div>
+<p>像素画的规则很简单：一个逻辑像素必须对应屏幕上整数个物理像素。破坏这条规则的常见方式不是缩放本身，而是「用双线性插值缩放到 1.5 倍」——结果是一部分像素占 2 个屏幕像素，一部分占 1 个，边缘出现灰阶过渡，观感立刻从「像素风」变成「糊图」。</p>
+<p>更隐蔽的一种是「假分辨率」：美术在 16×16 的画布上作画，导出时为了在聊天软件里看得清，放大到 256×256。这张图看起来是像素画，实际上每个逻辑像素已经被复制成 16×16 的方块。如果直接拿它去打包，图集会被无谓地放大 256 倍面积。</p>
+<h2>第一步是探测，不是缩放</h2>
+<p>工具里有一个「探测并还原 1:1」的模式：扫描图像，判断它是不是某个更小尺寸的整数倍放大结果，如果是，就还原成真实分辨率。判定逻辑是逐个候选倍数比较采样后的重建结果，从大到小找到第一个完全吻合的倍数。</p>
+<p>命令行里用 --factor 0 触发这个模式。它不是缩略图，而是「把美术导出时加的假分辨率去掉」：</p>
+<pre><code># 探测假分辨率并还原到 1:1
+texforge game pixel art/sprites/ -o art/native --factor 0 -r
+
+# 还原之后再按目标尺寸做整数倍放大
+texforge game pixel art/native/ -o art/4x --factor 4 --method nearest -r
+
+# 明确指定目标尺寸，让工具自己算最接近的整数倍
+texforge game pixel art/native/ -o art/target --target 128x128 -r</code></pre>
+<figure class="post-figure"><img src="../../assets/img/blog/pixel-art-integer-scaling-zh.png" alt="像素画缩放面板：缩放模式、倍数、目标尺寸、重采样方式与保留调色板" width="1938" height="1168" loading="lazy" decoding="async"><figcaption>像素画面板：缩放模式可选「探测并还原 1:1」，倍数、目标尺寸、重采样方式与「保留调色板」是四个独立开关。</figcaption></figure>
+<h2>倍数可以是负数</h2>
+<p>factor 大于 1 是整数倍放大，等于 0 是探测还原，小于 1 表示缩小 1/|factor|：--factor -2 就是缩小到一半。缩小这件事对像素画是有损的，只在「需要缩略图」的场景用，不要用它生成正式资源。</p>
+<p>重采样方式只有两个选项，各有明确用途。nearest 是最近邻，直接复制像素，边缘绝对锐利，是放大时的唯一正确选择；box 是区域平均，缩小时能减少闪烁和摩尔纹，但用在放大上会立刻产生灰边。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/pixel-art-integer-scaling-zh-poster.jpg"><source src="../../assets/video/blog/pixel-art-integer-scaling-zh.mp4" type="video/mp4"></video><figcaption>游戏像素资产工具与数据导出引擎的切换：像素画缩放与图集打包是两个独立步骤，缩放后的资源再进图集。</figcaption></figure>
+<h2>调色板：比倍数更容易被忽略</h2>
+<p>像素画的颜色数是设计的一部分。16 色的角色如果被插值放大再缩回来，颜色会膨胀到几百种，之后无论怎么减色都回不到原来那 16 个色值。所以「保留调色板」默认是开的，缩放时只做像素复制，不引入新颜色。</p>
+<p>需要主动减色的场景（例如把 256 色压到 32 色以适应某个平台），用调色板量化动作而不是缩放动作：colors 指定目标色数，dither 选择抖动方式。抖动会让像素画出现噪点感，像素风项目通常选不抖动或有序抖动。</p>
+<blockquote>像素画的所有问题都能归到一句话：一个逻辑像素必须占整数个物理像素。缩放倍数、重采样方式、调色板，都是在维护这一句话。</blockquote>
+<h2>批量做，但要分批验收</h2>
+<p>像素画项目动辄几百个精灵，逐张看是不可能的。批量跑完之后，用三个信号抽查：文件数量是否与输入一致（探测模式遇到非整数倍放大的图会原样输出，不会丢）、尺寸是否都落在整数倍上、抽查 5 张放大到 800% 看边缘是否有灰阶过渡。</p>
+<p>如果发现某几张没有被还原，多半是它们本身不是整数倍放大的结果——比如美术在导出时做过非整数缩放。这类图只能回到源文件重出，工具不该替它猜。</p>
+<h2>小结</h2>
+<p>像素画的缩放只有两种合法做法：整数倍最近邻，或者不缩放。工具能做的是把「探测假分辨率、整数倍放大、保留调色板」这三件事变成一条可重复执行的命令，而不是每次靠眼睛判断。</p>
+<div class="post-nav"><a class="prev" href="mobile-texture-memory-budget.html">← 移动端纹理显存怎么算：从 2 GB 机型倒推图集预算</a><a class="next" href="texture-asset-audit-csv.html">贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>

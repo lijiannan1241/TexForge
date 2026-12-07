@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From camera RAW to product images: demosaic, highlight recovery and batch white balance | TexForge Blog</title>
+<meta name="description" content="RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.">
+<meta name="keywords" content="RAW workflow, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="From camera RAW to product images: demosaic, highlight recovery and batch white balance | TexForge Blog">
+<meta property="og:description" content="RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-en.png">
+<meta property="og:image:width" content="760">
+<meta property="og:image:height" content="650">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From camera RAW to product images: demosaic, highlight recovery and batch white balance | TexForge Blog">
+<meta name="twitter:description" content="RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"From camera RAW to product images: demosaic, highlight recovery and batch white balance","description":"RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/raw-to-product-photo-en.png","keywords":["RAW workflow","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"From camera RAW to product images: demosaic, highlight recovery and batch white balance","item":"https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/raw-to-product-photo.html">中文</a><a href="../../en/blog/raw-to-product-photo.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / RAW workflow</div>
+  <h1>From camera RAW to product images: demosaic, highlight recovery and batch white balance</h1>
+  <p>RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">RAW workflow</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Start with raw-info to read shot parameters and the embedded preview</li><li>Seven demosaic algorithms trade detail against speed</li><li>Highlight recovery and auto-brightness are separate switches</li></ul></div>
+<p>Product shoots usually happen in RAW, but many teams treat it as “a JPEG with more headroom”: drop it into a batch, export JPEG, notice the color is off, go back and tweak. The catch is that RAW to RGB is a decoding chain, and every switch on that chain changes the final pixels — while the defaults are not tuned for product images.</p>
+<h2>Read before you convert</h2>
+<p>The first step with a new batch is not conversion but inspection. raw-info prints shot parameters plus the embedded preview, which immediately answers three questions: is white balance consistent across the batch, are the highlights clipped beyond recovery, and is the ISO high enough to need denoising first.</p>
+<pre><code>texforge raw-info shoot/IMG_0421.CR3 --thumb preview.jpg</code></pre>
+<p>The embedded preview is the camera vendor's own rendering — what the manufacturer thinks the frame should look like. Put it next to your decode and you can tell quickly whether your parameters drifted or the frame itself is underexposed.</p>
+<figure class="post-figure"><img src="../../assets/img/blog/raw-to-product-photo-en.png" alt="Input panel with file list, frame selector and RAW develop button" width="760" height="650" loading="lazy" decoding="async"><figcaption>The frame selector and RAW develop button at the bottom of the input panel. Multi-frame RAW and animation frames enter decoding here, before any action runs.</figcaption></figure>
+<h2>Demosaic: what the seven algorithms actually differ on</h2>
+<p>A Bayer sensor gives each pixel one color channel; demosaicing guesses the other two. Different algorithms guess differently, trading detail sharpness against color moiré and edge artifacts. Choose with --raw-demosaic: ahd, aahd, dcb, dht, ppg, vng or linear.</p>
+<ul><li>ahd: the default, best overall balance, right for most product images.</li><li>aahd: adaptive variant of ahd, fewer false colors on fine weaves and brushed metal, a bit slower.</li><li>dcb, dht: lean toward high-frequency detail for close-up material shots, but amplify noise at high ISO.</li><li>ppg, vng: fast, good for a first pass to let marketing pick frames, not for finals.</li><li>linear: minimal adaptivity, only when you intend to handle everything downstream yourself.</li></ul>
+<p>In practice, take three representative frames — fine texture, large flat color, specular highlight — run aahd and dcb on each, and inspect fabric edges and metal falloff at 200%. Pick one algorithm and apply it to the whole batch. Mixing two within one batch makes the same product look like two different materials.</p>
+<h2>Highlight recovery and auto-brightness are not the same switch</h2>
+<p>These two get disabled together, but they do different things. Auto-brightness decides whether the overall tonality is flattened; highlight recovery decides what happens to clipped areas — clip them, blend with the original, rebuild from neighbors, or ignore.</p>
+<p>In product work the usual clipping suspects are metal parts and glossy packaging. Clip gives you a dead white patch; rebuild recovers the gradient but can introduce a color cast. Start with blend plus slightly lower exposure, which is steadier than jumping straight to rebuild.</p>
+<p>If a batch is already evenly exposed and you want a flat, faithful starting point, add --raw-no-auto-bright and do the lift later with a curve action. If exposure varies frame to frame, let auto-brightness normalize first, then apply one shared effect chain.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/raw-to-product-photo-en-poster.jpg"><source src="../../assets/video/blog/raw-to-product-photo-en.mp4" type="video/mp4"></video><figcaption>Switching between batch and atlas workspaces. RAW decode settings travel with the pipeline, so another machine reproduces the same result.</figcaption></figure>
+<h2>Speed: when half size is the right call</h2>
+<p>Four hundred 45 MP frames at full resolution can take a quarter of an hour. If the goal is to let marketing pick frames, add --raw-half-size and decode at half resolution — close to twice as fast — then re-run the chosen frames at full size. It is not a thumbnail mode; the full decode chain still runs, just at half the samples.</p>
+<p>Control parallelism with -w. RAW decoding is CPU bound, so setting workers near the physical core count is the sweet spot; beyond that, memory bandwidth eats the gain.</p>
+<h2>Do not waste the decode on the output side</h2>
+<p>RAW decodes to high bit depth, but product deliverables are almost always 8-bit JPEG or WebP. What decides how the image looks is the decode chain and the action stack, not output bit depth. So set the output side to platform requirements: main images at JPEG 86–90 with 4:2:0 chroma, PNG when you need transparency or smooth gradients, WebP or AVIF for the web.</p>
+<blockquote>Consistency beats sophistication. Five detail images processed with five different demosaic algorithms will look like five different materials.</blockquote>
+<h2>Takeaway</h2>
+<p>RAW conversion is not about whether to convert, but about locking three decisions: demosaic algorithm, highlight recovery mode, auto-brightness. Put those in a preset and everything else — dimensions, watermark, weight — is just output rules. Next batch, you change the input folder and nothing else.</p>
+<div class="post-nav"><a class="prev" href="batch-watermark-copyright.html">← Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo</a><a class="next" href="product-image-spec-matrix.html">One product photo, five marketplace specs: size matrix, naming and file size in one pass →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

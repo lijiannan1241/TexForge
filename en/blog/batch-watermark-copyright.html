@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo | TexForge Blog</title>
+<meta name="description" content="Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.">
+<meta name="keywords" content="Watermarking, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/batch-watermark-copyright">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo | TexForge Blog">
+<meta property="og:description" content="Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-watermark-copyright-en.png">
+<meta property="og:image:width" content="700">
+<meta property="og:image:height" content="650">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo | TexForge Blog">
+<meta name="twitter:description" content="Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-watermark-copyright-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo","description":"Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/batch-watermark-copyright-en.png","keywords":["Watermarking","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo","item":"https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/batch-watermark-copyright.html">中文</a><a href="../../en/blog/batch-watermark-copyright.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Watermarking</div>
+  <h1>Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo</h1>
+  <p>Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Watermarking</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Watermark after resizing, or it blurs with the image</li><li>Tiled marks survive cropping; corner marks only discourage casual reuse</li><li>IPTC and XMP are machine-readable credit that outlives the pixels</li></ul></div>
+<p>Images get reused. A watermark is not there to make theft impossible; it is there so legitimate users know where the file came from, and casual reposting costs a little effort. Those are two different jobs: a brand mark in the corner, and a tiled text layer across the frame.</p>
+<p>Metadata is the part people skip. Text burned into pixels gets cropped, screenshotted and smoothed away by recompression. The author and copyright fields in IPTC do not, as long as the file exists.</p>
+<h2>Three watermarks, three jobs</h2>
+<p>There are three actions, with different parameters. Do not mix them up.</p>
+<ul><li>watermark_text: a single text mark with position, opacity, size ratio, color, margin, stroke width and stroke color. Right for a corner brand mark.</li><li>watermark_image: stamp a PNG logo, with path, relative scale and margin. Right for teams that already have brand assets.</li><li>watermark_tile_text: tiled text with opacity, size ratio and gap. Right for proofs and stock previews where cropping must not remove the mark.</li></ul>
+<p>Size is a ratio, not pixels. size_ratio is relative to the short edge and defaults to 0.05, so the same configuration looks identical on an 800 px main image and a 1920 px detail image. Hard-code a pixel size and the mark becomes absurd on small files.</p>
+<figure class="post-figure"><img src="../../assets/img/blog/batch-watermark-copyright-en.png" alt="Action stack panel where actions run top to bottom" width="700" height="650" loading="lazy" decoding="async"><figcaption>The action stack runs top to bottom. Watermarking belongs after resizing and before metadata, and the order changes the result.</figcaption></figure>
+<h2>Wrong order wastes the watermark</h2>
+<p>The stack runs strictly in order; each action's output feeds the next. Watermark before resize means drawing text on a 6000 px original and then shrinking to 800 px — the text blurs and the stroke disappears.</p>
+<p>The correct order is geometry (crop, resize), then watermark, then format and compression. Metadata goes last because some compression paths rewrite the header. If you pass both --strip-metadata and --xmp, the tool strips first and then writes back the fields you named; that ordering is built in.</p>
+<pre><code>texforge convert shoot/ -o out/web --format jpeg --quality 84 \
+    --resize 1600 --resize-mode long_edge \
+    --watermark &quot;© yourshop&quot; \
+    --iptc &quot;byline=Your Shop&quot; --iptc &quot;copyright=© 2026 Your Shop&quot; \
+    --xmp &quot;creator=Your Shop&quot; \
+    --pattern &quot;{stem}_wm&quot;</code></pre>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/batch-watermark-copyright-en-poster.jpg"><source src="../../assets/video/blog/batch-watermark-copyright-en.mp4" type="video/mp4"></video><figcaption>Switching workspaces. The same watermark and metadata rules apply to atlas output as well.</figcaption></figure>
+<h2>Settings that do not wreck the image</h2>
+<p>Opacity is the first thing to restrain. The default 0.5 reads fine on dark backgrounds and looks dirty on light product shots. Use 0.35–0.45 with a 1 px stroke in a contrasting color, so the mark holds up on both light and dark areas.</p>
+<p>Give margins as a share of the short edge, not a fixed pixel count. The default 12 px hugs the edge of a 1920 px image and looks misaligned; 24–32 px is closer to right, or store two presets per size tier.</p>
+<p>For tiled marks, gap controls density. The default 60 px is too tight and covers the subject. For proofs, 180–240 px at 0.12–0.18 opacity hits the goal: cropping a piece still leaves a visible mark, without blocking judgement of the image.</p>
+<blockquote>A watermark is not anti-theft. It lowers communication cost: whoever sees the image knows who to ask for a license.</blockquote>
+<h2>Metadata: the machine-readable layer</h2>
+<p>The four IPTC fields worth writing are byline, copyright, credit and object_name. XMP carries creator, rights and title. Stock libraries, CMS back ends and social platforms read these, and they keep travelling with the file after you hand it to a client.</p>
+<p>On the command line, --iptc and --xmp take key=value pairs and can repeat. Writing happens at the end of the stack, so it applies to the final file rather than an intermediate. To confirm, read it back:</p>
+<pre><code>texforge metadata out/web/IMG_0421_wm.jpg
+# EXIF / XMP / IPTC sections; add --json for scripted checks</code></pre>
+<h2>Do not ship your privacy with the file</h2>
+<p>Camera model, lens serial, GPS coordinates, editing software and edit history help nobody downstream, but they expose where you shoot and how you work. Strip them with --metadata none before publishing, or use --strip-iptc-xmp to clear IPTC and XMP while keeping EXIF capture data.</p>
+<p>If you need both cleanup and credit, configure strip-then-write: --strip-metadata followed by --iptc and --xmp. The fields you name explicitly are guaranteed to exist in the output.</p>
+<h2>Takeaway</h2>
+<p>A watermark handles visible attribution; metadata handles auditable attribution. The first is about restraint in three parameters — position, opacity, size. The second is about carrying IPTC and XMP reliably. Do both and the image actually travels with its origin attached.</p>
+<div class="post-nav"><a class="prev" href="responsive-srcset-images.html">← Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier</a><a class="next" href="raw-to-product-photo.html">From camera RAW to product images: demosaic, highlight recovery and batch white balance →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

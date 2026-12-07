@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture audit: naming, sizes, normal orientation and duplicates in one CSV | TexForge Blog</title>
+<meta name="description" content="Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.">
+<meta name="keywords" content="Asset audit, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Texture audit: naming, sizes, normal orientation and duplicates in one CSV | TexForge Blog">
+<meta property="og:description" content="Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-en.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Texture audit: naming, sizes, normal orientation and duplicates in one CSV | TexForge Blog">
+<meta name="twitter:description" content="Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Texture audit: naming, sizes, normal orientation and duplicates in one CSV","description":"Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/texture-asset-audit-csv-en.png","keywords":["Asset audit","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Texture audit: naming, sizes, normal orientation and duplicates in one CSV","item":"https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/texture-asset-audit-csv.html">中文</a><a href="../../en/blog/texture-asset-audit-csv.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Asset audit</div>
+  <h1>Texture audit: naming, sizes, normal orientation and duplicates in one CSV</h1>
+  <p>Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Asset audit</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Read-only: source files are never modified</li><li>Naming, pairing, size, bit depth, pixel grid, normals and duplicates in one pass</li><li>Non-zero exit when errors exist, so it gates CI directly</li></ul></div>
+<p>Every team has an asset spec: textures prefixed T_, normal maps suffixed _N, mobile capped at 2048, power-of-two required, no spaces in names. The spec gets written and then ignored — until packaging day, when three normal maps turn out to be flipped and the whole lighting is wrong.</p>
+<p>For a rule to hold, it has to become something you can run, that produces a verdict, that can block a pipeline. That is what a texture audit is: a read-only scan that judges every file against the rules and emits a CSV you can paste into a ticket.</p>
+<h2>Seven classes of problems, one pass</h2>
+<ul><li>Naming: prefix, case style, maximum length, illegal characters.</li><li>Pairing: do normal, ORM and roughness maps come as a set with the albedo? A missing one shows up in engine.</li><li>Size: over the platform cap, and whether POT is satisfied under a chosen rounding policy.</li><li>Bit depth and mode: HDR data (16/32-bit float) must be converted to 8-bit before compression or the encoder silently degrades.</li><li>Pixel grid: detects pixel art exported at a non-integer scale — the most common hidden error in pixel-art projects.</li><li>Normal orientation: does the green channel match the target engine (OpenGL and DirectX disagree).</li><li>Duplicates: identical content under different names, usually born from branch merges.</li></ul>
+<figure class="post-figure"><img src="../../assets/img/blog/texture-asset-audit-csv-en.png" alt="Audit panel with source folder, platform cap, POT policy, required prefix and verdict table" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The audit panel: source folder, platform cap, POT policy, required prefix and two optional deep checks. The table maps file, size, kind, verdict and issues.</figcaption></figure>
+<h2>One command, eight columns</h2>
+<p>The CLI parameterises the same rules. This one audits a whole folder as PC, requiring the T_ prefix, lowercase, at most 64 characters, no POT enforcement, and writes a CSV:</p>
+<pre><code>texforge game audit art/ -r \
+    --prefix T_ --case lower --max-length 64 \
+    --platform pc --pot none \
+    --csv audit-2026-12-07.csv</code></pre>
+<p>The platform flag sets the cap: mobile_low 1024, mobile and switch 2048, web and console 4096, pc 8192. POT has four policies — none, up, down, nearest — and it reports what the size would become under that rounding, without touching the file.</p>
+<p>The CSV columns are fixed: file, kind, width, height, mode, bytes, severity, issues. Severity is error, warn or info, and issues joins every problem for that file, so one row is the complete verdict for one texture.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/texture-asset-audit-csv-en-poster.jpg"><source src="../../assets/video/blog/texture-asset-audit-csv-en.mp4" type="video/mp4"></video><figcaption>The audit and data-exporter tabs: audit only reads, export writes. The two never blur together.</figcaption></figure>
+<h2>Read-only is the point</h2>
+<p>The scan never modifies, moves, renames or deletes a source file. That matters because these runs happen on artists' working folders: the moment a tool “helpfully fixes things”, nobody can tell whether a broken asset was the scan's fault or a human's.</p>
+<p>So fixing is always a separate step. The audit produces a verdict; batch processing acts on it. If twelve files exceed 2048, run one resize over those twelve rather than letting the auditor edit pixels.</p>
+<blockquote>A spec's authority does not come from its wording. It comes from having one command that runs before commit.</blockquote>
+<h2>Wiring it into CI</h2>
+<p>The exit code is non-zero when errors exist and zero when there are only warnings. That means CI does not need to parse the CSV to block a bad build: the command fails, the build stops, and the CSV is uploaded as an artefact for whoever broke it.</p>
+<p>Use the two performance switches deliberately. --no-pixel-check disables pixel-grid detection and --no-normal-check disables normal orientation; both must open and read pixels, which is the slow part. Run naming and size on every commit, run the full scan before a release.</p>
+<p>For dashboards, --json emits the same data as structured objects, saving a parsing step.</p>
+<h2>From “found it” to “never again”</h2>
+<p>The value is not one clean batch; it is stopping the same class of problem from recurring. Take the most frequent issue in the CSV and turn it into a fixed action in the export preset: lock the naming template, add the resize action, flip normals on export.</p>
+<p>After a few rounds the report goes from a wall of red to mostly info — that is when the spec has actually landed.</p>
+<h2>Takeaway</h2>
+<p>A texture audit turns a slogan into a scan: seven problem classes, eight columns, one exit code. It does not fix images; it makes sure problems surface before they ship.</p>
+<div class="post-nav"><a class="prev" href="pixel-art-integer-scaling.html">← Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch</a><a class="next" href="unpack-atlas-to-sprites.html">Inheriting someone else's atlas: split it back into sprites instead of redrawing them →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

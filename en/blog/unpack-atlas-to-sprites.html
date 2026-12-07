@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inheriting someone else's atlas: split it back into sprites instead of redrawing them | TexForge Blog</title>
+<meta name="description" content="Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.">
+<meta name="keywords" content="Atlas unpacking, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Inheriting someone else&#x27;s atlas: split it back into sprites instead of redrawing them | TexForge Blog">
+<meta property="og:description" content="Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-en.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inheriting someone else&#x27;s atlas: split it back into sprites instead of redrawing them | TexForge Blog">
+<meta name="twitter:description" content="Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Inheriting someone else's atlas: split it back into sprites instead of redrawing them","description":"Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/unpack-atlas-to-sprites-en.png","keywords":["Atlas unpacking","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Inheriting someone else's atlas: split it back into sprites instead of redrawing them","item":"https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/unpack-atlas-to-sprites.html">中文</a><a href="../../en/blog/unpack-atlas-to-sprites.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Atlas unpacking</div>
+  <h1>Inheriting someone else's atlas: split it back into sprites instead of redrawing them</h1>
+  <p>Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Atlas unpacking</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Reads back all 24 exporter outputs plus TexturePacker plist v2/v3</li><li>Point at the sheet with --image when the stored path is broken</li><li>Trim offsets and rotation must be restored, or repacking misaligns</li></ul></div>
+<p>Inheriting a project's art usually looks one of two ways. A vendor hands over a pile of pngs plus a .plist or .json descriptor, and the loose sprites are gone. Or a legacy project leaves only packed atlases, with coordinates hard-coded in source and no descriptor at all.</p>
+<p>The reflex in both cases is asking an artist to re-slice everything. That means re-aligning, re-naming and re-doing nine-patch borders — two or three days, with a good chance of drifting from the original look. The cheaper route runs backwards: extract the sprites from the atlas and its descriptor.</p>
+<h2>You are restoring semantics, not cutting rectangles</h2>
+<p>An atlas is not a big image with coordinates. Each sprite may have been trimmed of transparent edges, rotated 90 degrees to save space, and recorded with its original size and offset. Cut only by rectangle and you get trimmed fragments that misalign when placed back in the scene.</p>
+<ul><li>trim: the extracted image is smaller than the original and must be placed back on a canvas of the recorded source size.</li><li>rotate: the sprite lies sideways in the sheet and must be turned upright.</li><li>source size: decides the canvas of the extracted sprite; without it you only get the trimmed size.</li></ul>
+<p>So the test of a splitter is not whether it can crop. It is whether it understands these fields. A tool that only reads x/y/w/h falls apart on any trimmed atlas.</p>
+<figure class="post-figure"><img src="../../assets/img/blog/unpack-atlas-to-sprites-en.png" alt="Data exporter panel with 24 engine data formats" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The data exporter list. All 24 formats the packer writes can be read back by the splitter — same schema definitions on both sides.</figcaption></figure>
+<h2>One command, three shapes</h2>
+<p>The basic call takes a descriptor and an output folder. The image is looked up next to the descriptor using the recorded name; if that fails, point at it with --image.</p>
+<pre><code># The common case: descriptor and sheet side by side
+texforge unpack out/atlas/atlas_0.json -o out/sprites
+
+# The sheet was renamed or moved
+texforge unpack vendor/ui.plist -o out/ui --image vendor/ui.png
+
+# Non-standard JSON: frames live under another key
+texforge unpack vendor/custom.json -o out/custom --key frames</code></pre>
+<p>That third case deserves a note. Standard exporters write a top-level frames or textures object, but third-party tools sometimes nest it under meta.frames or atlas.frames. --key tells the splitter which key to descend into, so you do not hand-edit JSON.</p>
+<p>To check before writing anything, add --json: it prints the sprite count and the file list without touching disk.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/unpack-atlas-to-sprites-en-poster.jpg"><source src="../../assets/video/blog/unpack-atlas-to-sprites-en.mp4" type="video/mp4"></video><figcaption>Switching between the atlas toolbox and the packer: splitting and packing are two directions over one coordinate definition.</figcaption></figure>
+<h2>Which formats it accepts</h2>
+<p>The splitter reads whatever the project's 24 exporters write: JSON hash, JSON array, XML, plist (cocos2d v3 and v2), CSV and atlas text, plus descriptors for Unity, Godot 3/4, Unreal, Spine, LibGDX, Phaser 2/3, PixiJS, Egret, LayaAir, Starling, SpriteKit and WeChat mini games. TexturePacker's cocos2d plist v2/v3 and Starling XML are covered as well.</p>
+<p>That compatibility has a boundary: it understands formats, not arbitrary private extensions. If a vendor encoded animation semantics into frame names, geometry comes back correct and semantics are yours to reconstruct.</p>
+<blockquote>The first question when inheriting art is not “is there a source file” but “is there a descriptor”. A sheet without a descriptor is a pile of fragments with no drawing.</blockquote>
+<h2>Three checks before moving on</h2>
+<ol><li>Count: does the number of extracted files equal the frame count in the descriptor? One missing means a frame was not recognised.</li><li>Size: sample a few trimmed sprites and confirm the canvas matches the recorded source size.</li><li>Naming: do filenames match the descriptor keys? That decides whether you can map sprites back by name.</li></ol>
+<p>Then move on. If the goal is editing and repacking, run pack on the extracted folder and coordinates are recomputed. If the goal is handing loose sprites back to an artist, archive the extraction together with the original descriptor — the offset data lives there, not in the sprites.</p>
+<h2>Takeaway</h2>
+<p>Splitting an atlas is not a cropping script; it is a reverse reconstruction of what packing discarded — offsets, rotation, source size. The more formats the tool reads, the more room you have when inheriting someone else's assets.</p>
+<div class="post-nav"><a class="prev" href="texture-asset-audit-csv.html">← Texture audit: naming, sizes, normal orientation and duplicates in one CSV</a><a class="next" href="batch-naming-and-folders.html">Batch naming and folder layout that your CDN, your build script and future you can all read →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

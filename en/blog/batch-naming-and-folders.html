@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch naming and folder layout that your CDN, your build script and future you can all read | TexForge Blog</title>
+<meta name="description" content="Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.">
+<meta name="keywords" content="Naming, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Batch naming and folder layout that your CDN, your build script and future you can all read | TexForge Blog">
+<meta property="og:description" content="Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-en.png">
+<meta property="og:image:width" content="760">
+<meta property="og:image:height" content="170">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batch naming and folder layout that your CDN, your build script and future you can all read | TexForge Blog">
+<meta name="twitter:description" content="Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Batch naming and folder layout that your CDN, your build script and future you can all read","description":"Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-en.png","keywords":["Naming","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Batch naming and folder layout that your CDN, your build script and future you can all read","item":"https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/batch-naming-and-folders.html">中文</a><a href="../../en/blog/batch-naming-and-folders.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Naming</div>
+  <h1>Batch naming and folder layout that your CDN, your build script and future you can all read</h1>
+  <p>Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Naming</span><span>2026-12-07</span><span>·</span><span>3 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Placeholders cover stem, dimensions, index and date — enough without inventing your own</li><li>Collisions get a numeric suffix, but needing one means the template is wrong</li><li>The filename is the cache key, so a new version needs a new name</li></ul></div>
+<p>final, final_v2, final_v2_edit — none of these tell you the dimensions, the revision, or which channel the file was for. Three months later the only way to know is to open each one.</p>
+<p>The value of naming is not tidiness; it is being able to decide without opening the file. Three facts: which source, which spec, produced when. If all three are readable from the filename, folder structure starts to mean something.</p>
+<h2>Eleven placeholders is enough</h2>
+<p>The template supports {stem}, {name}, {ext}, {parent}, {index}, {index0} (zero-padded to four digits), {width}, {height}, {format}, {date} and {time}.</p>
+<ul><li>By size tier: {stem}_{width}x{height} — multiple tiers of one image never collide.</li><li>By frame order: {index0}_{stem} gives 0001_idle, 0002_run — sorting is the sequence.</li><li>By date: {date}/{stem} turns folders into a log of when things were produced.</li><li>By origin: {parent}_{stem} keeps merged inputs from overwriting each other.</li></ul>
+<p>Do not invent placeholders like {version}; only the list above is substituted. For versioning, use {date} or put the version in the output folder name.</p>
+<figure class="post-figure"><img src="../../assets/img/blog/batch-naming-and-folders-en.png" alt="Atlas output panel with output folder, format and batch naming entry" width="760" height="170" loading="lazy" decoding="async"><figcaption>The atlas output panel: format, quality, background and the batch-naming entry. Change the rule once and the whole batch follows.</figcaption></figure>
+<h2>What happens on a collision</h2>
+<p>If the computed name already exists, the tool appends a numeric suffix (_1, _2) instead of silently overwriting. That is protection, not convenience: it means your template is not unique on some axis and needs another placeholder.</p>
+<p>The usual cause is using only {stem} while pulling from several folders that each contain icon.png. Adding {parent} fixes it. The other cause is emitting two formats in one batch without {format}.</p>
+<p>If you do want to replace the previous run, pass --overwrite. That suits daily re-runs of one spec, like a leaderboard share card; it does not suit an asset library.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/batch-naming-and-folders-en-poster.jpg"><source src="../../assets/video/blog/batch-naming-and-folders-en.mp4" type="video/mp4"></video><figcaption>Atlas packing and batch: naming is the same implementation in both entries, so one change applies to both.</figcaption></figure>
+<h2>Three levels of folders is plenty</h2>
+<p>Keep output depth under three levels or nobody will remember the layout. One structure that works is purpose / spec / file:</p>
+<pre><code>out/
+  web/
+    480w/  hero-480w.webp
+    960w/  hero-960w.webp
+  game/
+    atlas/  ui_0.png  ui_0.json
+  social/
+    og/  why-atlas-padding-og.jpg</code></pre>
+<p>The side effect is the same image appearing several times on disk, but you gain on-demand consumption: the front-end build copies web/, the packaging script reads game/, marketing grabs social/. Pile everything in one folder and every consumer has to filter for itself.</p>
+<h2>The filename is the cache key</h2>
+<p>CDNs and browsers cache by URL. Same name, new content means users keep the old image until expiry. So a revision must become a rename: use {date} so every run produces fresh URLs, or append a manual version suffix.</p>
+<p>That is also why image.png is a bad name. It saves three characters and costs you a manual cache purge on every update — and the purge is the step that always gets forgotten.</p>
+<blockquote>A naming rule passes when a stranger holding one file can state, from the filename alone, which folder it belongs in, which channel it serves, and when it was produced.</blockquote>
+<h2>Preview before you write</h2>
+<p>Changing a naming template is a risky edit, especially when re-running historic assets. The atlas path supports a dry look: --name-preview 20 prints the first twenty old-to-new mappings without touching disk. On the batch side, run with --dry-run and read the output paths in the report.</p>
+<h2>Takeaway</h2>
+<p>Naming answers “can I find it”, folders answer “is it in the right place”, and the cache key answers “can I replace it”. All three come from one template; get the template right and the rest is repetition.</p>
+<div class="post-nav"><a class="prev" href="unpack-atlas-to-sprites.html">← Inheriting someone else's atlas: split it back into sprites instead of redrawing them</a><a class="next" href="og-image-batch.html">Batch OG images: 1200×630, burned-in titles and the safe-area details →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

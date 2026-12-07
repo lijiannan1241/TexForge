@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier | TexForge Blog</title>
+<meta name="description" content="srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.">
+<meta name="keywords" content="Web images, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier | TexForge Blog">
+<meta property="og:description" content="srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-en.png">
+<meta property="og:image:width" content="920">
+<meta property="og:image:height" content="170">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier | TexForge Blog">
+<meta name="twitter:description" content="srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-en.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier","description":"srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/en/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/responsive-srcset-images-en.png","keywords":["Web images","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/en/blog/"},{"@type":"ListItem","position":3,"name":"Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier","item":"https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">$16.99 on <b>Microsoft Store</b> — Windows 10 / 11, one-time purchase, English &amp; Chinese UI.
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">Get it now →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../en/index.html">Home</a><a href="../../en/features.html">Features</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../en/trailer.html">Trailer</a><a href="../../en/how-it-works.html">How it works</a><a href="../../en/faq.html">FAQ</a><a href="../../en/blog/index.html" aria-current="page">Blog</a><a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/responsive-srcset-images.html">中文</a><a href="../../en/blog/responsive-srcset-images.html" class="active">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Web images</div>
+  <h1>Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier</h1>
+  <p>srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">Web images</span><span>2026-12-07</span><span>·</span><span>4 min read</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>Key takeaways</h3><ul><li>Pick widths from real breakpoints, not from 1x/2x folklore</li><li>Ship AVIF and WebP sets and fall back with picture</li><li>Set a weight cap per tier instead of one global quality value</li></ul></div>
+<p>The usual responsive-image mistake is shipping one 2000 px hero and letting CSS scale it down. The browser does scale it — after downloading all of it. On a slow connection a 1.2 MB hero is enough to push LCP past three seconds while the actual slot is 640 px wide.</p>
+<p>The fix is to offer several sizes and let the browser pick by viewport and device pixel ratio. The engineering is not in the HTML; it is in producing four widths in two formats with per-tier weight caps, reliably, every time — which is batch work.</p>
+<h2>Widths come from breakpoints, not multipliers</h2>
+<p>Look at your CSS breakpoints first. A common three-step layout at 640, 1024 and 1440 implies content widths near 640, 960 and 1360, plus one tier for high-density screens. Four widths — 480, 960, 1440, 1920 — cover most content sites and line up with how image CDNs bucket sizes.</p>
+<ul><li>480w: phone portrait, single column body images and card thumbnails.</li><li>960w: tablet and phone landscape, one column of a two-column layout.</li><li>1440w: laptop, full content width.</li><li>1920w: large desktop and 2x screens at 960 logical pixels.</li></ul>
+<p>Do not add a 3840 tier for 2x. Cases that genuinely need a 4K original, like zoomable product detail, belong behind an explicit interaction rather than doubling every visitor's bytes.</p>
+<figure class="post-figure"><img src="../../assets/img/blog/responsive-srcset-images-en.png" alt="Output panel with quality, compression level, target size and naming" width="920" height="170" loading="lazy" decoding="async"><figcaption>The output panel describes one tier: quality, target size and naming. Four tiers are four output configurations, with width written into the filename.</figcaption></figure>
+<h2>Two formats, two passes</h2>
+<p>AVIF is typically 20–40% smaller than WebP at matched quality, but encodes slowly and is not universally supported; WebP is fast and broadly supported. The safe stack is AVIF first, WebP fallback, optional JPEG. In production that is two batch passes into two folders:</p>
+<pre><code># AVIF pass: speed 6 balances quality and time; higher is faster
+for w in 480 960 1440 1920; do
+  texforge convert src/ -o out/avif --format avif --avif-speed 6 \
+      --resize $w --resize-mode width --quality 55 \
+      --metadata none --pattern &quot;{stem}-${w}w&quot;
+done
+
+# WebP pass: slightly higher quality, WebP blocks earlier at low settings
+for w in 480 960 1440 1920; do
+  texforge convert src/ -o out/webp --format webp --quality 78 \
+      --resize $w --resize-mode width \
+      --metadata none --pattern &quot;{stem}-${w}w&quot;
+done</code></pre>
+<p>If you would rather not write loops, save four .tfpipe.json files and let CI run them in order. The payoff is a different weight cap per tier — 60 KB at 480, 380 KB at 1920 — instead of one global quality value. Add --target-size per pass.</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/responsive-srcset-images-en-poster.jpg"><source src="../../assets/video/blog/responsive-srcset-images-en.mp4" type="video/mp4"></video><figcaption>Switching workspaces: one source set can produce web tiers and game atlases, with independent output rules.</figcaption></figure>
+<h2>The HTML side</h2>
+<p>In picture, order sources by format preference and keep an img fallback. Use w descriptors in srcset and tell the browser how wide the slot actually is with sizes. A wrong sizes attribute is the most common reason responsive images silently do nothing: the browser then picks the largest tier every time.</p>
+<pre><code>&lt;picture&gt;
+  &lt;source type=&quot;image/avif&quot;
+          srcset=&quot;img/hero-480w.avif 480w, img/hero-960w.avif 960w,
+                  img/hero-1440w.avif 1440w, img/hero-1920w.avif 1920w&quot;
+          sizes=&quot;(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 720px&quot;&gt;
+  &lt;source type=&quot;image/webp&quot;
+          srcset=&quot;img/hero-480w.webp 480w, img/hero-960w.webp 960w,
+                  img/hero-1440w.webp 1440w, img/hero-1920w.webp 1920w&quot;
+          sizes=&quot;(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 720px&quot;&gt;
+  &lt;img src=&quot;img/hero-960w.webp&quot; alt=&quot;Product interface&quot; width=&quot;1440&quot; height=&quot;810&quot;
+       loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/picture&gt;</code></pre>
+<p>Always set width and height. They reserve layout space before the bytes arrive and remove CLS outright. And do not add loading="lazy" to the hero — it delays LCP.</p>
+<h2>Verify by counting and weighing</h2>
+<p>Run with --json and the report lists actual dimensions and byte size per file. Three checks are enough: is the tier count right (4 widths × 2 formats = 8 files), does every tier fit its budget, and does the width in the filename match the real pixel width.</p>
+<blockquote>The win is not “we use srcset”. It is that the smallest tier is genuinely small, and the largest downloads only when it must.</blockquote>
+<h2>Takeaway</h2>
+<p>Four widths decide how many pixels get downloaded, two formats decide how many bytes each pixel costs, and per-tier caps decide how bad the worst case is. Fix all three in the batch configuration and the front end just copies the srcset.</p>
+<div class="post-nav"><a class="prev" href="og-image-batch.html">← Batch OG images: 1200×630, burned-in titles and the safe-area details</a><a class="next" href="batch-watermark-copyright.html">Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>Available on Microsoft Store</h3><p>Install directly on Windows 10 / 11 (x64). Chinese and English UI included.</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge is a Windows desktop tool for game and digital content teams: batch processing, texture atlases, normal maps and engine-ready exports. One pipeline, two entry points.</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="../../en/index.html">Home</a>
+        <a href="../../en/features.html">Features</a>
+        <a href="../../en/pricing.html">Pricing</a><a href="../../en/download.html">Download</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/faq.html">FAQ</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub repository</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="../../privacy.html">Privacy policy</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. All rights reserved.</span>
+      <span>Microsoft Store and Windows are trademarks of Microsoft Corporation.</span>
+    </div>
+  </div>
+</footer>
+</body></html>

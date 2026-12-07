@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件 | TexForge 博客</title>
+<meta name="description" content="命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。">
+<meta name="keywords" content="命名规范, TexForge, batch image processing, texture atlas">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#06131f">
+<link rel="canonical" href="https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders">
+<link rel="alternate" hreflang="x-default" href="https://texforge-4tg.pages.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders">
+<link rel="alternate" hreflang="en" href="https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexForge">
+<meta property="og:title" content="批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件 | TexForge 博客">
+<meta property="og:description" content="命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。">
+<meta property="og:url" content="https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders">
+<meta property="og:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-zh.png">
+<meta property="og:image:width" content="1938">
+<meta property="og:image:height" content="1168">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="TexForge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件 | TexForge 博客">
+<meta name="twitter:description" content="命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。">
+<meta name="twitter:image" content="https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-zh.png">
+<link rel="icon" href="../../assets/img/icon-300.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-300.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件","description":"命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","author":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"url":"https://texforge-4tg.pages.dev/zh/"},"publisher":{"@type":"Organization","name":"TexForge","sameAs":["https://github.com/lijiannan1241/TexForge","https://apps.microsoft.com/detail/9p7wpkn0t5cn"],"logo":{"@type":"ImageObject","url":"https://texforge-4tg.pages.dev/assets/img/icon-1024.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders"},"image":"https://texforge-4tg.pages.dev/assets/img/blog/batch-naming-and-folders-zh.png","keywords":["命名规范","TexForge","batch image processing","texture atlas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://texforge-4tg.pages.dev/zh/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://texforge-4tg.pages.dev/zh/blog/"},{"@type":"ListItem","position":3,"name":"批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件","item":"https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders"}]}</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d2aa39d4457e43cc8c6b2ee489f509b9"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="container">已在 <b>Microsoft Store</b> 上架 — Windows 10 / 11，一次性买断 $16.99，中英双语界面。
+<a class="topbar-link" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow">立即获取 →</a></div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+    <nav class="nav" aria-label="Main"><a href="../../zh/index.html">首页</a><a href="../../zh/features.html">功能</a><a href="../../zh/alternatives.html">替代品对比</a><a href="../../zh/trailer.html">预告片</a><a href="../../zh/how-it-works.html">工作原理</a><a href="../../zh/faq.html">问答</a><a href="../../zh/blog/index.html" aria-current="page">博客</a><a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a></nav>
+    <div class="header-actions">
+      <div class="lang-switch"><a href="../../zh/blog/batch-naming-and-folders.html" class="active">中文</a><a href="../../en/blog/batch-naming-and-folders.html">EN</a></div>
+      <a class="ms-badge sm" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="../index.html">首页</a> / <a href="index.html">Blog</a> / 命名规范</div>
+  <h1>批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件</h1>
+  <p>命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。</p>
+  <div class="article-meta" style="margin-top:16px"><span class="tag">命名规范</span><span>2026-12-07</span><span>·</span><span>4 分钟阅读</span></div>
+</div></div>
+<section><div class="container"><article class="prose">
+<div class="callout"><h3>核心要点</h3><ul><li>占位符从文件名、尺寸、序号、日期里取值，够用就别自己发明</li><li>重名会自动加后缀，但依赖它说明模板设计有问题</li><li>文件名就是缓存键，改版要改名字</li></ul></div>
+<p>「最终版」「最终版2」「最终版_改」——这三个文件名里没有一个能告诉你它是哪个尺寸、哪次改版、给哪个渠道用的。三个月后回来找图的人，只能一张张打开看。</p>
+<p>命名的价值不在整齐，而在「不需要打开就能判断」。判断三件事：这是哪个源文件、什么规格、什么时间产的。三件事都能从文件名读出来，目录结构才有意义。</p>
+<h2>十一个占位符，够用了</h2>
+<p>命名模板支持这些占位符：{stem} 原文件名、{name} 完整名、{ext} 扩展名、{parent} 上级目录名、{index} 序号、{index0} 四位补零序号、{width}、{height}、{format}、{date} 年月日、{time}。</p>
+<ul><li>按尺寸分档：{stem}_{width}x{height}，同一张图的多档输出天然不重名。</li><li>按顺序出帧：{index0}_{stem}，得到 0001_idle、0002_run，排序即顺序。</li><li>按日期归档：{date}/{stem}，把目录当日志用，一眼看出哪天产的。</li><li>按来源保留：{parent}_{stem}，多个来源目录合并输出时不会互相覆盖。</li></ul>
+<p>不要自己发明「{version}」这类占位符，模板只认上面这些。需要版本号时，用 {date} 或者把版本写进输出目录名。</p>
+<figure class="post-figure"><img src="../../assets/img/blog/batch-naming-and-folders-zh.png" alt="图集打包页：输出目录、格式与批量命名入口" width="1938" height="1168" loading="lazy" decoding="async"><figcaption>图集打包页的输出区：格式、质量、背景色与「批量命名…」「数据格式…」两个入口。命名规则改一次，整批输出跟着变。</figcaption></figure>
+<h2>重名会发生什么</h2>
+<p>如果模板算出来的名字已经存在，程序会自动加数字后缀（_1、_2）而不是静默覆盖。这个行为是保护，不是便利：它意味着你的模板在某个维度上不够唯一，需要补一个占位符。</p>
+<p>常见原因是只用了 {stem} 而输入来自多个目录，两个目录里都有 icon.png。这时候加 {parent} 就解决了。另一个原因是同一批里同时输出两种格式却把 {format} 漏掉了。</p>
+<p>反过来，如果你就是要覆盖上一版，加 --overwrite。这适合「同一规格每天重跑」的场景，例如每日榜单的分享图；不适合素材库。</p>
+<figure class="post-video"><video controls preload="metadata" playsinline width="1280" height="720" poster="../../assets/video/blog/batch-naming-and-folders-zh-poster.jpg"><source src="../../assets/video/blog/batch-naming-and-folders-zh.mp4" type="video/mp4"></video><figcaption>图集打包与批处理两个工作区：命名规则在两个入口里是同一套实现，改一处两边一致。</figcaption></figure>
+<h2>目录结构：三层就够</h2>
+<p>输出目录的层级不要超过三层，再多就没人记得住。一个够用的结构是「用途 / 规格 / 文件」：</p>
+<pre><code>out/
+  web/
+    480w/  hero-480w.webp
+    960w/  hero-960w.webp
+  game/
+    atlas/  ui_0.png  ui_0.json
+  social/
+    og/  why-atlas-padding-og.jpg</code></pre>
+<p>这个结构的副作用是文件系统里同一张图出现多次，但它换来的是「按需取用」：前端构建只拷 web/，打包脚本只读 game/，运营只拿 social/。反过来把所有输出堆在一个目录里，每个下游都要自己过滤一遍。</p>
+<h2>文件名就是缓存键</h2>
+<p>CDN 和浏览器缓存都按 URL 命中。文件名不变，内容变了，用户拿到的还是旧图，直到缓存过期。所以「改版」必须体现为「改名」：用 {date} 让每次产出天然是新 URL，或者在文件名后加一个手工版本号。</p>
+<p>这也是为什么不要用 image.png 这种名字。它省了三个字符，代价是每次更新都要手动清缓存，而清缓存这件事永远会被忘记。</p>
+<blockquote>命名规范的验收标准很朴素：给一个陌生人一张图，他只看文件名，能说出这张图该放在哪个目录、给哪个渠道、什么时候产的。</blockquote>
+<h2>先预览，再落盘</h2>
+<p>改命名模板是有风险的动作，尤其是批量重跑历史素材。图集打包这条路径支持只预览不写盘：加 --name-preview 20 会打印前 20 条原名到新名的映射，确认无误再真跑。批处理侧则建议先 --dry-run 跑一遍，看报告里的输出路径。</p>
+<h2>小结</h2>
+<p>命名解决「找得到」，目录解决「放得对」，缓存键解决「换得掉」。三件事都靠同一份模板，模板写对了，剩下的是重复执行。</p>
+<div class="post-nav"><a class="prev" href="unpack-atlas-to-sprites.html">← 接手别人的图集：把 atlas 拆回散图，而不是重新画一遍</a><a class="next" href="og-image-batch.html">OG 分享图批量生成：1200×630、标题烧字与安全区的那些细节 →</a></div>
+</article></div></section>
+<div class="store-cta">
+      <div><h3>已在 Microsoft Store 上架</h3><p>Windows 10 / 11（x64）直接安装，支持中文与 English 界面。</p></div>
+      <a class="ms-badge lg" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+    </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../zh/index.html"><img src="../../assets/img/icon-300.png" alt="">TexForge</a>
+        <p>TexForge 是面向游戏与数字内容团队的 Windows 桌面工具：批处理、纹理图集、法线贴图与引擎资产导出，一套管线，两种入口。</p>
+        <a class="ms-badge" href="https://apps.microsoft.com/detail/9p7wpkn0t5cn?cid=DevShareMCLPCS&hl=zh-CN&gl=HK" target="_blank" rel="noopener nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="11" height="11" fill="#f25022"/><rect x="13" y="0" width="11" height="11" fill="#7fba00"/><rect x="0" y="13" width="11" height="11" fill="#00a4ef"/><rect x="13" y="13" width="11" height="11" fill="#ffb900"/></svg><span class="ms-text"><small>获取自</small><strong>Microsoft Store</strong></span></a>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="../../zh/index.html">首页</a>
+        <a href="../../zh/features.html">功能</a>
+        <a href="../../zh/pricing.html">定价</a><a href="../../zh/download.html">下载</a>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <a href="../../zh/blog/index.html">博客</a>
+        <a href="../../zh/faq.html">常见问答</a>
+        <a href="https://github.com/lijiannan1241/TexForge" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TexForge. 保留所有权利。</span>
+      <span>Microsoft Store 与 Windows 是 Microsoft Corporation 的商标。</span>
+    </div>
+  </div>
+</footer>
+</body></html>
