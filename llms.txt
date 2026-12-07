@@ -157,6 +157,8 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [Download](https://texforge-4tg.pages.dev/en/download) — install from Microsoft Store
 - [Blog index](https://texforge-4tg.pages.dev/en/blog/) — in-depth guides
 - [Sitemap](https://texforge-4tg.pages.dev/sitemap.xml) — all indexable URLs
+- [English Atom feed](https://texforge-4tg.pages.dev/feed.xml) — 22 English guides
+- [中文 Atom feed](https://texforge-4tg.pages.dev/zh/feed.xml) — 22 篇中文指南
 
 ## In-depth guides
 <!-- BEGIN AUTO-GENERATED ARTICLE INDEX -->

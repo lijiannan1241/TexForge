@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <link href="https://texforge-4tg.pages.dev/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://texforge-4tg.pages.dev/en/" rel="alternate" type="text/html" hreflang="en" />
+  <id>https://texforge-4tg.pages.dev/feed.xml</id>
+  <title type="text">TexForge — batch image and atlas guides</title>
+  <subtitle type="text">Hands-on guides for batch image processing, texture atlas packing, engine export and CLI automation.</subtitle>
+  <updated>2026-12-07T00:00:00+00:00</updated>
+  <author><name>TexForge</name><uri>https://texforge-4tg.pages.dev/</uri></author>
+  <rights type="text">Copyright TexForge. Article text may be quoted with attribution and a link.</rights>
+  <entry>
+    <title type="text">One product photo, five marketplace specs: size matrix, naming and file size in one pass</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/product-image-spec-matrix" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/product-image-spec-matrix</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Main images, detail images, video covers and social cards all have their own size and weight limits. Five saved configurations beat five rounds of manual Save As.</summary>
+  </entry>
+  <entry>
+    <title type="text">From camera RAW to product images: demosaic, highlight recovery and batch white balance</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become.</summary>
+  </entry>
+  <entry>
+    <title type="text">Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing.</summary>
+  </entry>
+  <entry>
+    <title type="text">Responsive images in one pass: four widths, AVIF and WebP fallbacks, a weight budget per tier</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/responsive-srcset-images</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">srcset is not about handing the browser one huge file. Four widths, two modern formats and an independent weight cap per tier is what passes Core Web Vitals.</summary>
+  </entry>
+  <entry>
+    <title type="text">Batch OG images: 1200×630, burned-in titles and the safe-area details</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/og-image-batch" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/og-image-batch</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">One share card per article is not a design task. It is a repeatable rule for dimensions, text placement and weight.</summary>
+  </entry>
+  <entry>
+    <title type="text">Batch naming and folder layout that your CDN, your build script and future you can all read</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/batch-naming-and-folders</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Eleven placeholders, collision handling, cache-key design, and why “final_v2” is an invisible tax on teams.</summary>
+  </entry>
+  <entry>
+    <title type="text">Inheriting someone else&#x27;s atlas: split it back into sprites instead of redrawing them</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles.</summary>
+  </entry>
+  <entry>
+    <title type="text">Texture audit: naming, sizes, normal orientation and duplicates in one CSV</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship.</summary>
+  </entry>
+  <entry>
+    <title type="text">Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable.</summary>
+  </entry>
+  <entry>
+    <title type="text">Texture memory on mobile: the arithmetic behind a 2 GB device</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/mobile-texture-memory-budget" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/mobile-texture-memory-budget</id>
+    <published>2026-12-06T00:00:00+00:00</published>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">A 2048×2048 RGBA texture costs 16 MB before mipmaps. Here is how to turn a device tier into a texture budget, and where atlas size, mipmaps and compression actually spend it.</summary>
+  </entry>
+  <entry>
+    <title type="text">DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression</id>
+    <published>2026-12-04T00:00:00+00:00</published>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7.</summary>
+  </entry>
+  <entry>
+    <title type="text">Unity sprite atlas workflow: padding, max size and compression that do not backfire</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform.</summary>
+  </entry>
+  <entry>
+    <title type="text">An indie game art pipeline: from source files to a shippable build</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/indie-game-asset-pipeline" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/indie-game-asset-pipeline</id>
+    <published>2026-11-11T00:00:00+00:00</published>
+    <updated>2026-11-11T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">A small indie project as the running example: folder structure, naming rules, how the four workspaces divide the work.</summary>
+  </entry>
+  <entry>
+    <title type="text">Compression and target size: balancing quality against package size</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/compression-and-target-size" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/compression-and-target-size</id>
+    <published>2026-10-28T00:00:00+00:00</published>
+    <updated>2026-10-28T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file.</summary>
+  </entry>
+  <entry>
+    <title type="text">EXIF / XMP / IPTC workflows: copyright, authorship and bulk cleanup</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/exif-xmp-iptc-workflow" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/exif-xmp-iptc-workflow</id>
+    <published>2026-10-21T00:00:00+00:00</published>
+    <updated>2026-10-21T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">How to stamp copyright and authorship consistently, strip private fields before publishing, and handle ICC profiles correctly.</summary>
+  </entry>
+  <entry>
+    <title type="text">Sprite sheets and nine-patch: slicing mobile UI the right way</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/sprite-sheet-and-nine-patch" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/sprite-sheet-and-nine-patch</id>
+    <published>2026-10-14T00:00:00+00:00</published>
+    <updated>2026-10-14T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">Sprite splitting, nine-patch stretch regions, batch borders and rounded corners, and verifying shapes in the engine afterwards.</summary>
+  </entry>
+  <entry>
+    <title type="text">CLI and CI integration: wire your asset pipeline into the build</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/cli-automation-ci" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/cli-automation-ci</id>
+    <published>2026-10-07T00:00:00+00:00</published>
+    <updated>2026-10-07T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">The GUI and CLI share one pipeline. Use texforge-cli, JSON reports and exit codes to make asset processing a verifiable build step.</summary>
+  </entry>
+  <entry>
+    <title type="text">Mipmaps and platform size limits: stop tripping on mobile textures</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/mipmap-and-platform-limits" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/mipmap-and-platform-limits</id>
+    <published>2026-09-30T00:00:00+00:00</published>
+    <updated>2026-09-30T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">How mip chains affect memory and looks, POT versus NPOT, platform size caps, and how to validate before export.</summary>
+  </entry>
+  <entry>
+    <title type="text">Normal maps and channel packing: doing ORM, roughness and metallic right</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/normal-map-channel-packing" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/normal-map-channel-packing</id>
+    <published>2026-09-23T00:00:00+00:00</published>
+    <updated>2026-09-23T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">From height maps to normal maps, ORM / RMA channel packing and Y-axis conventions — the color-space and channel-order traps worth avoiding.</summary>
+  </entry>
+  <entry>
+    <title type="text">24 engine data formats: export for Unity, Godot, Unreal and Cocos at once</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/engine-export-formats" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/engine-export-formats</id>
+    <published>2026-09-16T00:00:00+00:00</published>
+    <updated>2026-09-16T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">The same atlas needs different descriptors and folder layouts per engine. A look at 24 formats, folder planning and custom templates.</summary>
+  </entry>
+  <entry>
+    <title type="text">A complete guide to texture atlas packing: padding, trimming, POT and 69 formats</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/texture-atlas-packing" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/texture-atlas-packing</id>
+    <published>2026-09-09T00:00:00+00:00</published>
+    <updated>2026-09-09T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">An atlas is more than a big image full of sprites. Padding, extrusion, trimming, rotation and format choice decide runtime sampling quality and memory cost.</summary>
+  </entry>
+  <entry>
+    <title type="text">Batch image processing in practice: configure once, process thousands</title>
+    <link href="https://texforge-4tg.pages.dev/en/blog/batch-image-processing-guide" rel="alternate" type="text/html" />
+    <id>https://texforge-4tg.pages.dev/en/blog/batch-image-processing-guide</id>
+    <published>2026-09-02T00:00:00+00:00</published>
+    <updated>2026-09-02T00:00:00+00:00</updated>
+    <author><name>TexForge</name></author>
+    <summary type="text">How to combine TexForge&#x27;s 113 batch actions into a stable asset pipeline, from action sequences and presets to retrying failed items.</summary>
+  </entry>
+</feed>
