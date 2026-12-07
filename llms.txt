@@ -159,6 +159,12 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [Sitemap](https://texforge-4tg.pages.dev/sitemap.xml) — all indexable URLs
 
 ## In-depth guides
+<!-- BEGIN AUTO-GENERATED ARTICLE INDEX -->
+
+All articles in the sitemap, newest first within each language.
+
+### English
+
 - [One product photo, five marketplace specs: size matrix, naming and file size in one pass](https://texforge-4tg.pages.dev/en/blog/product-image-spec-matrix) — Main images, detail images, video covers and social cards all have their own size and weight limits. Five saved configurations beat five rounds of manual Save As. (2026-12-07)
 - [From camera RAW to product images: demosaic, highlight recovery and batch white balance](https://texforge-4tg.pages.dev/en/blog/raw-to-product-photo) — RAW is not a bigger JPEG. Demosaic algorithm, highlight recovery and auto-brightness decide what a single frame can become. (2026-12-07)
 - [Batch watermarks and copyright metadata: text, image or tiled — without wrecking the photo](https://texforge-4tg.pages.dev/en/blog/batch-watermark-copyright) — Position, opacity and size decide whether a watermark protects or just adds noise; IPTC and XMP decide whether your credit survives sharing. (2026-12-07)
@@ -168,21 +174,46 @@ Indie game developers, 2D / 2.5D artists, technical artists, outsourcing reviewe
 - [Inheriting someone else's atlas: split it back into sprites instead of redrawing them](https://texforge-4tg.pages.dev/en/blog/unpack-atlas-to-sprites) — Vendors ship a png plus a descriptor; legacy projects have the atlas and nothing else. Splitting must restore offsets and rotation, not just rectangles. (2026-12-07)
 - [Texture audit: naming, sizes, normal orientation and duplicates in one CSV](https://texforge-4tg.pages.dev/en/blog/texture-asset-audit-csv) — Rules in a wiki get ignored; rules as a read-only scan get run. Eight CSV columns answer whether this batch can ship. (2026-12-07)
 - [Integer scaling for pixel art: why bilinear ruins a 16×16 sprite, and how to restore a batch](https://texforge-4tg.pages.dev/en/blog/pixel-art-integer-scaling) — Pixel art has two legitimate scales: integer nearest-neighbour, and none. Everything else produces uneven pixels — and this is batchable. (2026-12-07)
-
-- [Batch image processing in practice: configure once, process thousands](https://texforge-4tg.pages.dev/en/blog/batch-image-processing-guide) — How to combine TexForge's 113 batch actions into a stable asset pipeline, from action sequences and presets to retrying failed items. (2026-09-02)
-- [A complete guide to texture atlas packing: padding, trimming, POT and 69 formats](https://texforge-4tg.pages.dev/en/blog/texture-atlas-packing) — An atlas is more than a big image full of sprites. Padding, extrusion, trimming, rotation and format choice decide runtime sampling quality and memory cost. (2026-09-09)
-- [24 engine data formats: export for Unity, Godot, Unreal and Cocos at once](https://texforge-4tg.pages.dev/en/blog/engine-export-formats) — The same atlas needs different descriptors and folder layouts per engine. A look at 24 formats, folder planning and custom templates. (2026-09-16)
-- [Normal maps and channel packing: doing ORM, roughness and metallic right](https://texforge-4tg.pages.dev/en/blog/normal-map-channel-packing) — From height maps to normal maps, ORM / RMA channel packing and Y-axis conventions — the color-space and channel-order traps worth avoiding. (2026-09-23)
-- [Mipmaps and platform size limits: stop tripping on mobile textures](https://texforge-4tg.pages.dev/en/blog/mipmap-and-platform-limits) — How mip chains affect memory and looks, POT versus NPOT, platform size caps, and how to validate before export. (2026-09-30)
-- [CLI and CI integration: wire your asset pipeline into the build](https://texforge-4tg.pages.dev/en/blog/cli-automation-ci) — The GUI and CLI share one pipeline. Use texforge-cli, JSON reports and exit codes to make asset processing a verifiable build step. (2026-10-07)
-- [Sprite sheets and nine-patch: slicing mobile UI the right way](https://texforge-4tg.pages.dev/en/blog/sprite-sheet-and-nine-patch) — Sprite splitting, nine-patch stretch regions, batch borders and rounded corners, and verifying shapes in the engine afterwards. (2026-10-14)
-- [EXIF / XMP / IPTC workflows: copyright, authorship and bulk cleanup](https://texforge-4tg.pages.dev/en/blog/exif-xmp-iptc-workflow) — How to stamp copyright and authorship consistently, strip private fields before publishing, and handle ICC profiles correctly. (2026-10-21)
+- [Texture memory on mobile: the arithmetic behind a 2 GB device](https://texforge-4tg.pages.dev/en/blog/mobile-texture-memory-budget) — A 2048×2048 RGBA texture costs 16 MB before mipmaps. Here is how to turn a device tier into a texture budget, and where atlas size, mipmaps and compression actually spend it. (2026-12-06)
+- [DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice](https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression) — Bits per pixel, alpha handling and the sRGB flag decide whether a DDS texture saves memory or ruins the art. A practical table for BC1, BC3, BC4, BC5, BC6H and BC7. (2026-12-04)
+- [Unity sprite atlas workflow: padding, max size and compression that do not backfire](https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow) — How to pack sprites for Unity: padding and extrusion values that stop edge bleed, how max texture size interacts with device tiers, and which compression format to pick per platform. (2026-12-02)
+- [An indie game art pipeline: from source files to a shippable build](https://texforge-4tg.pages.dev/en/blog/indie-game-asset-pipeline) — A small indie project as the running example: folder structure, naming rules, how the four workspaces divide the work. (2026-11-11)
 - [Compression and target size: balancing quality against package size](https://texforge-4tg.pages.dev/en/blog/compression-and-target-size) — Target-size compression, PNG optimization, lossy versus lossless trade-offs, and verifying results in bulk instead of eyeballing every file. (2026-10-28)
-- [An indie game art pipeline: from source files to a shippable build](https://texforge-4tg.pages.dev/en/blog/indie-game-asset-pipeline) — A small indie project as the running example: folder structure, naming rules, how the four workspaces divide the work, engine integration and a pre-release checklist. (2026-11-11)
+- [EXIF / XMP / IPTC workflows: copyright, authorship and bulk cleanup](https://texforge-4tg.pages.dev/en/blog/exif-xmp-iptc-workflow) — How to stamp copyright and authorship consistently, strip private fields before publishing, and handle ICC profiles correctly. (2026-10-21)
+- [Sprite sheets and nine-patch: slicing mobile UI the right way](https://texforge-4tg.pages.dev/en/blog/sprite-sheet-and-nine-patch) — Sprite splitting, nine-patch stretch regions, batch borders and rounded corners, and verifying shapes in the engine afterwards. (2026-10-14)
+- [CLI and CI integration: wire your asset pipeline into the build](https://texforge-4tg.pages.dev/en/blog/cli-automation-ci) — The GUI and CLI share one pipeline. Use texforge-cli, JSON reports and exit codes to make asset processing a verifiable build step. (2026-10-07)
+- [Mipmaps and platform size limits: stop tripping on mobile textures](https://texforge-4tg.pages.dev/en/blog/mipmap-and-platform-limits) — How mip chains affect memory and looks, POT versus NPOT, platform size caps, and how to validate before export. (2026-09-30)
+- [Normal maps and channel packing: doing ORM, roughness and metallic right](https://texforge-4tg.pages.dev/en/blog/normal-map-channel-packing) — From height maps to normal maps, ORM / RMA channel packing and Y-axis conventions — the color-space and channel-order traps worth avoiding. (2026-09-23)
+- [24 engine data formats: export for Unity, Godot, Unreal and Cocos at once](https://texforge-4tg.pages.dev/en/blog/engine-export-formats) — The same atlas needs different descriptors and folder layouts per engine. A look at 24 formats, folder planning and custom templates. (2026-09-16)
+- [A complete guide to texture atlas packing: padding, trimming, POT and 69 formats](https://texforge-4tg.pages.dev/en/blog/texture-atlas-packing) — An atlas is more than a big image full of sprites. Padding, extrusion, trimming, rotation and format choice decide runtime sampling quality and memory cost. (2026-09-09)
+- [Batch image processing in practice: configure once, process thousands](https://texforge-4tg.pages.dev/en/blog/batch-image-processing-guide) — How to combine TexForge's 113 batch actions into a stable asset pipeline, from action sequences and presets to retrying failed items. (2026-09-02)
 
-- [Unity sprite atlas workflow: padding, max size and compression that do not backfire](https://texforge-4tg.pages.dev/en/blog/unity-sprite-atlas-workflow) — Padding and extrusion that stop edge bleed, how max texture size relates to device tiers, and per-platform compression choices. (2026-12-02)
-- [DDS and BC formats: BC1, BC3 or BC7 — and the size arithmetic behind the choice](https://texforge-4tg.pages.dev/en/blog/dds-bc-texture-compression) — A bits-per-pixel table for BC1, BC3, BC4, BC5, BC6H and BC7, alpha handling, normal-map conventions and the sRGB flag. (2026-12-04)
-- [Texture memory on mobile: the arithmetic behind a 2 GB device](https://texforge-4tg.pages.dev/en/blog/mobile-texture-memory-budget) — Turning a device tier into a texture budget: 2048² RGBA costs 16 MiB, mipmaps add a third, ASTC 6×6 cuts it to 1.86 MiB. (2026-12-06)
+### 中文
+
+- [一张商品图出五套平台规格：尺寸矩阵、命名与体积怎么一次跑完](https://texforge-4tg.pages.dev/zh/blog/product-image-spec-matrix) — 主图、详情图、短视频封面、社媒图各有各的尺寸与体积上限。把五套规格拆成五份配置，比每次手动另存可靠得多。 (2026-12-07)
+- [相机 RAW 直出商品图：去马赛克、高光恢复与批量白平衡怎么定](https://texforge-4tg.pages.dev/zh/blog/raw-to-product-photo) — RAW 不是「更大的 JPEG」。去马赛克算法、高光恢复模式与自动提亮，决定了同一张原片能出成什么样子。 (2026-12-07)
+- [批量水印与版权元数据：文字、图片、平铺三种水印怎么选，才不毁图也不白做](https://texforge-4tg.pages.dev/zh/blog/batch-watermark-copyright) — 水印位置、透明度与字号决定它是保护还是噪音；IPTC 与 XMP 决定它能不能在传播中活下来。 (2026-12-07)
+- [响应式图片一次出齐：四档宽度、AVIF 与 WebP 回退、每档各自的体积预算](https://texforge-4tg.pages.dev/zh/blog/responsive-srcset-images) — srcset 不是把一张大图塞给浏览器就完事。四档宽度、两种现代格式、每档独立的体积上限，才是能过 Core Web Vitals 的做法。 (2026-12-07)
+- [OG 分享图批量生成：1200×630、标题烧字与安全区的那些细节](https://texforge-4tg.pages.dev/zh/blog/og-image-batch) — 每篇文章一张分享图，靠的不是设计稿，而是把尺寸、文字位置和体积写成一条可重复执行的规则。 (2026-12-07)
+- [批量命名与目录结构：让 CDN、构建脚本和三个月后的你都认得出这批文件](https://texforge-4tg.pages.dev/zh/blog/batch-naming-and-folders) — 命名模板的 11 个占位符怎么用、重名怎么处理、缓存键怎么设计，以及为什么「最终版2」是团队协作的隐形税。 (2026-12-07)
+- [接手别人的图集：把 atlas 拆回散图，而不是重新画一遍](https://texforge-4tg.pages.dev/zh/blog/unpack-atlas-to-sprites) — 外包交付的是 png 加描述文件，旧项目只剩图集没有散图。拆图集要还原的不只是位置，还有裁剪偏移与旋转。 (2026-12-07)
+- [贴图资产体检：用一份 CSV 把命名、尺寸、法线朝向和重复文件一次查完](https://texforge-4tg.pages.dev/zh/blog/texture-asset-audit-csv) — 规范写在文档里没人执行，写成一次只读扫描就会执行。八列 CSV 能回答「这批资源到底能不能进包」。 (2026-12-07)
+- [像素画的整数倍缩放：为什么双线性会把 16×16 毁掉，以及怎么批量还原](https://texforge-4tg.pages.dev/zh/blog/pixel-art-integer-scaling) — 像素画只有两种合法缩放：整数倍最近邻，和不缩放。其余做法都会让像素大小不一，而这件事可以批量检查与修正。 (2026-12-07)
+- [移动端纹理显存怎么算：从 2 GB 机型倒推图集预算](https://texforge-4tg.pages.dev/zh/blog/mobile-texture-memory-budget) — 一张 2048×2048 的 RGBA 贴图在开 mipmap 前就要 16 MB。本文把设备档位换算成纹理预算，并说明图集尺寸、mipmap 与压缩格式各自花掉了多少。 (2026-12-06)
+- [DDS 与 BC 压缩怎么选：BC1、BC3、BC7 的区别和背后的体积算术](https://texforge-4tg.pages.dev/zh/blog/dds-bc-texture-compression) — 每像素位数、alpha 处理方式和 sRGB 标记，决定了 DDS 贴图是省内存还是毁画面。BC1、BC3、BC4、BC5、BC6H、BC7 的实用对照表。 (2026-12-04)
+- [Unity 图集制作流程：内边距、最大尺寸与压缩格式怎么定才不返工](https://texforge-4tg.pages.dev/zh/blog/unity-sprite-atlas-workflow) — 给 Unity 打图集时，内边距与扩边怎么设才不会出现边缘渗色？最大尺寸和设备档位什么关系？各平台该选哪种压缩格式？一篇讲清可复现的参数。 (2026-12-02)
+- [独立游戏美术资产流水线：从源文件到发布包](https://texforge-4tg.pages.dev/zh/blog/indie-game-asset-pipeline) — 以一个小型独立项目为例，串起目录结构、命名规范、四个工作区的分工、引擎落地与发布前检查表。 (2026-11-11)
+- [压缩与目标体积：在画质与包体之间取平衡](https://texforge-4tg.pages.dev/zh/blog/compression-and-target-size) — 按目标体积压缩、PNG 优化、有损与无损的取舍，以及如何批量验证压缩结果而不是逐张肉眼比对。 (2026-10-28)
+- [EXIF / XMP / IPTC 工作流：版权、作者与批量清理](https://texforge-4tg.pages.dev/zh/blog/exif-xmp-iptc-workflow) — 资源交付时如何统一写入版权与作者信息、如何在发布前清理隐私字段，以及 ICC 色彩配置的处理原则。 (2026-10-21)
+- [精灵表与九宫格：移动 UI 切图的正确姿势](https://texforge-4tg.pages.dev/zh/blog/sprite-sheet-and-nine-patch) — 精灵拆分、九宫格拉伸区定义、边框与圆角的批处理，以及导出后如何在引擎里验证不变形。 (2026-10-14)
+- [命令行与 CI 集成：把资源流水线接进构建](https://texforge-4tg.pages.dev/zh/blog/cli-automation-ci) — GUI 与 CLI 共用同一套管线。用 texforge-cli、JSON 报告与退出码，把资源处理变成构建中的可验证步骤。 (2026-10-07)
+- [Mipmap 与平台尺寸限制：移动端纹理不再踩坑](https://texforge-4tg.pages.dev/zh/blog/mipmap-and-platform-limits) — Mipmap 链如何影响显存与观感、POT 与 NPOT 的取舍、各平台尺寸上限，以及如何在导出前自动校验。 (2026-09-30)
+- [法线贴图与通道打包：ORM、粗糙度、金属度的正确做法](https://texforge-4tg.pages.dev/zh/blog/normal-map-channel-packing) — 从高度图生成法线贴图，到 ORM / RMA 通道打包与 Y 轴方向差异，梳理最常见的颜色空间与通道顺序陷阱。 (2026-09-23)
+- [24 种引擎数据格式：Unity、Godot、Unreal、Cocos 一次导出](https://texforge-4tg.pages.dev/zh/blog/engine-export-formats) — 同一张图集，不同引擎需要不同的描述文件与目录结构。讲清 24 种格式的差异、目录规划与自定义模板。 (2026-09-16)
+- [纹理图集打包完全指南：留白、裁剪、2 的幂与 69 种格式](https://texforge-4tg.pages.dev/zh/blog/texture-atlas-packing) — 图集不只是把小图拼成大图。留白、边缘扩展、裁剪、旋转与格式选择，决定了运行时的采样质量与内存占用。 (2026-09-09)
+- [批量图像处理实战：一次配置，处理上千张图](https://texforge-4tg.pages.dev/zh/blog/batch-image-processing-guide) — 从动作序列、预设复用到失败重跑，讲清 TexForge 的 113 个批处理动作如何组合成稳定的资源流水线。 (2026-09-02)
+
+<!-- END AUTO-GENERATED ARTICLE INDEX -->
 
 ## How to cite TexForge
 
